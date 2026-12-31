@@ -10,14 +10,42 @@ jobs:
     steps:
       - run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates python3 python3-unicorn python3-distutils python3-pkg-resources nodejs gcc-12-mipsel-linux-gnu libc6-dev-mipsel-cross binutils-mipsel-linux-gnu
+          apt-get install -y --no-install-recommends git ca-certificates python3 nodejs gcc-12-mipsel-linux-gnu libc6-dev-mipsel-cross binutils-mipsel-linux-gnu
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - run: bash tests/build-development.sh
-      - name: Boot with only SRAM and read-only settings
+  independent-sram:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: debian:bookworm-slim
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-unicorn python3-distutils python3-pkg-resources nodejs gcc-12-mipsel-linux-gnu libc6-dev-mipsel-cross binutils-mipsel-linux-gnu
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /firmware/
+            /tests/boot.py
+            /tests/fixture.cjs
+            /web/calibration.js
+      - name: Rebuild independent modules twice and boot with synthetic settings
         shell: bash
         run: |
           set -euo pipefail
-          bash firmware/build-modules.sh | tee /tmp/modules.log
-          python3 tests/boot.py "$(tail -1 /tmp/modules.log)"
+          test ! -e development
+          for run in first second; do
+            mkdir "$RUNNER_TEMP/$run"
+            cp -R firmware "$RUNNER_TEMP/$run/"
+            bash "$RUNNER_TEMP/$run/firmware/build-modules.sh" | tee "$RUNNER_TEMP/$run.log"
+          done
+          first=$(tail -1 "$RUNNER_TEMP/first.log")
+          second=$(tail -1 "$RUNNER_TEMP/second.log")
+          for file in probe.bin modules.bin; do
+            cmp "$first/$file" "$second/$file"
+            sha256sum "$first/$file"
+          done
+          python3 tests/boot.py "$first"

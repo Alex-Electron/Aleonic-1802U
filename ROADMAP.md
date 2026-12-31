@@ -1,5 +1,9 @@
 # Aleonic roadmap / План
 
+**Current priority** — Build, install, cold boot, update and recover Aleonic without Night, stock firmware or a saved firmware image. Preserve each radio’s factory calibration in place. The independent SRAM test covers only an early part of this work.
+
+**Сейчас в приоритете** — сборка, первая установка, холодный старт, обновление и восстановление Aleonic без Night, стоковой прошивки и заранее сохранённого образа. Заводскую калибровку каждой рации сохраняем на её месте. Автономный тест в SRAM проверяет только начальный этап.
+
 - [x] Host P25 Phase 1 framing and rejection tests. Синхронизация, проверка NID и отрицательные тесты.
 - [x] Read-only factory RX values, independent adjustment record and local editor. Чтение калибровки, отдельный профиль и локальный редактор.
 - [x] SRAM-only emulated entry, factory RX parsing and computed PLL words. Старт в SRAM в эмуляторе, чтение заводских данных и расчёт слов синтезатора.
