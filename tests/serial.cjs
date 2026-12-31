@@ -123,6 +123,9 @@ async function run(){
   assert.deepEqual(plan.expected,target);
   await assert.rejects(Installer.install({readFlash:()=>target},flash,plan,noop,noop),/changed/);
   await assert.rejects(Installer.select(flash,[{...entry,sha256:'bad'}]),/crc/);
+  const bound={...entry,source:await digest(flash)};
+  const foreign=flash.slice();foreign[0x3ff00c]^=1;
+  await assert.rejects(Installer.select(foreign,[bound]),/changed/);
   const log=[];
   const monitor={
     data:flash, alive:noop,load:noop,reg:noop,mode:noop,event:noop,

@@ -16,6 +16,7 @@ const Installer=(()=>{
     const slots=await digest(backup.subarray(0x300000,limit));
     const item=catalog.find(r=>r.base===base&&r.slots===slots);
     if(!item)return null;
+    if(item.source)check(await digest(backup)===item.source,'changed');
     const raw=unpack(item.payload);
     check(await digest(raw)===item.sha256,'crc');
     const pkg=JSON.parse(new TextDecoder().decode(raw));

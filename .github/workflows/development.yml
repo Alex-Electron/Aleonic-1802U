@@ -1,0 +1,17 @@
+name: Development firmware build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cross-compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container: debian:bookworm-slim
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates python3 nodejs gcc-12-mipsel-linux-gnu libc6-dev-mipsel-cross binutils-mipsel-linux-gnu
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash tests/build-development.sh

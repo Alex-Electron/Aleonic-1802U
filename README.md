@@ -16,7 +16,8 @@
 
 Independent firmware and a local radio workbench for the **Baofeng DR-1802U**. The project is developing the receiver, hardware support, programming tools and recovery path together.
 
-**No public firmware yet. The online preview disables writes.** The current build produces modules for an emulator. Flashing them as firmware could leave the radio unable to boot. The public release will require an independent boot path and radio processor, preservation of each radio’s factory data, and documented hardware tests.
+**No public firmware release yet.** Online writes are disabled. [Build the 0.18.7 development firmware](development/README.md) from source. Anyone can test compilation without hardware. A personal installer requires your own compatible Night 1.2 or Aleonic 0.18.5 B31 dump. Installation from stock firmware is unsupported.
+
 
 ## What you can do today
 
@@ -51,7 +52,7 @@ On a Linux host with `mipsel-linux-gnu-gcc-12` and matching binutils, run `bash 
 
 ## Release contract
 
-Each approved version gets a matching Git tag, GitHub Release, source archive, installable binary, SHA-256 manifest and bilingual release notes. The [release checklist](docs/release.md) defines the evidence needed before tagging. Existing device-specific research builds are excluded. [MIT license](LICENSE) applies to the source tracked here. Keep service data, personal identifiers and radio backups out of public issues.
+Each approved version gets a matching Git tag, GitHub Release, source archive, installable binary, SHA-256 manifest and bilingual release notes. The [release checklist](docs/release.md) defines the evidence needed before tagging. Existing device-specific research builds are excluded. Project code uses the [MIT license](LICENSE). See [third-party notices](development/README.md). Keep service data, personal identifiers and radio backups out of public issues.
 
 <p align="center">
   <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
