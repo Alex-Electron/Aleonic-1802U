@@ -7,7 +7,7 @@ root,backup,record=map(Path,sys.argv[1:])
 flash=backup.read_bytes()
 profile=record.read_bytes()
 assert len(flash)==4194304 and len(profile)==16
-sym={x[2]:int(x[0],16) for x in (r.split() for r in (root/'modules.sym').read_text().splitlines()) if len(x)==3}
+sym={x[2]:int(x[0],16)&0xffffffff for x in (r.split() for r in (root/'modules.sym').read_text().splitlines()) if len(x)==3}
 u=Uc(UC_ARCH_MIPS,UC_MODE_MIPS32|UC_MODE_LITTLE_ENDIAN)
 u.mem_map(0x2000000,0x400000)
 u.mem_map(0x8000000,0x400000)

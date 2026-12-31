@@ -48,7 +48,7 @@ python3 tools/review.py
 
 The tests generate synthetic radio data. They exercise CRC checks, positive and negative receiver adjustments, damaged profiles, P25 timing, inverted signals and noise. For the optional browser test, install Playwright in a disposable development environment, install its Chromium browser and run `node tests/ui.cjs` with that package available to Node.
 
-On a Linux host with `mipsel-linux-gnu-gcc-12` and matching binutils, run `bash firmware/build-modules.sh`. Set `MIPS_ROOT` to the toolchain prefix if it differs from /usr. The printed directory contains a test ELF, raw module bytes and symbols. The link fails on undefined functions. **There is no reset entry or installer in those modules.**
+On a Linux host with `mipsel-linux-gnu-gcc-12` and matching binutils, run `bash firmware/build-modules.sh`. Set `MIPS_ROOT` to the toolchain prefix if it differs from /usr. The printed directory contains a test ELF, raw module bytes and symbols. The link fails on undefined functions. The separate SRAM probe runs under Unicorn with only the settings area mapped read-only. Run `python3 tests/boot.py DIR` with the printed directory. **Do not flash the probe.**
 
 ## Release contract
 

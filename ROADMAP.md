@@ -2,6 +2,7 @@
 
 - [x] Host P25 Phase 1 framing and rejection tests. Синхронизация, проверка NID и отрицательные тесты.
 - [x] Read-only factory RX values, independent adjustment record and local editor. Чтение калибровки, отдельный профиль и локальный редактор.
+- [x] SRAM-only emulated entry, factory RX parsing and computed PLL words. Старт в SRAM в эмуляторе, чтение заводских данных и расчёт слов синтезатора.
 - [ ] Independent reset entry, clocks, PSRAM, watchdog, display and USB recovery. Собственный старт, тактирование, память, сторожевой таймер, экран и восстановление.
 - [ ] Own radio processor program, filters and drivers. Replace every embedded reference constant from another unit with a validated hardware setting. Собственное радиоядро, фильтры и драйверы. Убрать все настройки, привязанные к конкретному экземпляру.
 - [ ] Integrate per-unit calibration on multiple boards. Store optional corrections separately. Проверить на нескольких рациях и хранить поправки отдельно.

@@ -11,3 +11,6 @@ node tests/calibration.cjs | "$tmp/calibration"
 "${CC:-cc}" "${flags[@]}" -DHOST firmware/p25/stream.c -o "$tmp/p25"
 python3 -B tests/p25.py "$tmp/p25"
 python3 -B tests/adapter.py
+"${CC:-cc}" "${flags[@]}" -Ifirmware/rf firmware/calibration/receiver.c firmware/rf/synth.c tests/synth.c -o "$tmp/synth"
+"$tmp/synth"
+python3 -B tests/release.py
