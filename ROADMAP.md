@@ -11,6 +11,15 @@
 - [ ] Independent CPS, online installer, recovery, upgrade and rollback. Собственные CPS, веб-установщик, восстановление, обновление и откат.
 - [ ] Complete the [release checklist](docs/release.md). Закрыть условия первого выпуска.
 
+## DMR RX COMP · Two knees / Два колена
+
+- [ ] Give each knee its own threshold, ratio and transition width. Keep ALC unchanged and let users reproduce the current single-knee response.
+  Для каждого колена отдельно настраивать порог, коэффициент компрессии и ширину плавного перехода. Сохранить режим ALC и возможность повторить текущую характеристику с одним коленом.
+- [ ] Highlight the selected knee and redraw the curve as the dial turns. Use the same transfer function for the graph and audio.
+  Выделять выбранное колено и обновлять график при вращении энкодера. Использовать одну функцию для графика и обработки звука.
+- [ ] Sweep input levels across both thresholds, including closely spaced knees. Check for jumps and compare the graph with settled audio levels. Listen to quiet and loud DMR speech on the radio.
+  Проверить плавность при проходе через оба порога, в том числе при близких настройках. Сравнить график с выходным уровнем после стабилизации. На рации прослушать тихую и громкую речь DMR.
+
 <p align="center">
   <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
   <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
