@@ -12,6 +12,24 @@ The radio owns its factory values. A profile stores two signed adjustments. The 
 | RSSI dB | ±20 dB added to displayed dBm after factory compensation. A reading of −98 with +2 becomes −96 dBm. / ±20 дБ после заводской компенсации. Показание −98 при поправке +2 становится −96 дБм. |
 | DAC, LNA, image rejection / Подстройка кварца, МШУ, подавление зеркального канала | Read only. No TX settings. / Только чтение. Параметры передачи не изменяются. |
 
+## ACAL · Calibration backup / Копия калибровок
+
+**Калибровка → Считать калибровки**. После READY выключите рацию на три секунды и включите. Приложение дважды считывает последние 96 секторов Flash, сравнивает их и проверяет страницы NVRAM. Нажмите **Сохранить копию калибровок → Проверить сохранённый файл**. Выберите загруженный ACAL и дождитесь сообщения о совпадении. Те же данные можно извлечь из своей копии Flash размером 4 МиБ. В этом случае файл отражает момент создания копии.
+
+**Calibration → Read calibration**. At READY switch off for three seconds and turn on again. The app reads the last 96 flash sectors twice, compares them and validates NVRAM pages. Click **Save calibration backup → Verify saved file** and choose the downloaded ACAL. Wait for a match. Extraction from a 4 MiB dump uses the values at the time of that backup.
+
+| Offset | ACAL v1 · 8,292 bytes |
+| --- | --- |
+| 0 | ASCII ACAL |
+| 4 | u32 little-endian version 1 |
+| 8 | 8,192 bytes from NVRAM file 2 in logical order |
+| 8200 | 88 bytes from Flash 0x3ff008 through 0x3ff05f |
+| 8288 | u32 little-endian CRC of the preceding bytes, same convention as ARX1 |
+
+ACAL covers the recognized tuning data and image rejection table. Keep the complete flash backup for recovery. No on-device restoration. Never publish a backup.
+
+ACAL содержит распознанные параметры настройки и таблицу подавления зеркального канала. Сохраните также полную копию Flash для восстановления. Запись ACAL в рацию пока не реализована. Не публикуйте копии.
+
 ## File format / Формат ARX1
 
 16 bytes, little-endian. The checksum uses reflected CRC-32 with polynomial 0xedb88320, initial value zero and no final XOR. This detects accidental damage. It does not authenticate a source.

@@ -21,10 +21,16 @@ If no port appears, unplug and reconnect USB. Check Device Manager → Ports (CO
 
 ## 2. Save two files for this unit
 
-1. Power on normally, wait for startup and select **Channel editor · CPS → Read channels**. Choose **Save original CPS**, then **Verify saved file** and select that 101,996-byte download. CSV is a channel list only.
+1. Open **Channel editor · CPS**. For Aleonic click **Read Aleonic flash**, wait for READY, switch off for three seconds and turn on. This shows saved channels in read-only mode and exports a 101,224-byte ACPS file. For a standard radio, start normally and click **Read standard CPS**. Its AUCTUSA6 file is 101,996 bytes. Click **Save original CPS → Verify saved file** and select that download before the next read.
 2. Switch off. Under **Firmware**, click **Read flash & check layout**. Wait for **READY**, keep power off for three seconds and turn on. Keep the tab active. The app reads twice, checks each sector and compares the two copies.
 3. Click **Save 4 MiB backup**. Record the displayed SHA-256. Choose **Verify saved file** and select that 4,194,304-byte download for a byte comparison. Keep both originals on separate storage. They may contain personal data. Never attach backups to public issues.
 4. Check **Calibration** for recognized factory values. Stop if reading fails, backups differ, calibration is unknown or no compatible package is available. Never use another unit's image.
+
+### Separate calibration backup and port speed
+
+After reading flash, choose **Calibration → Save calibration backup → Verify saved file**. To read just the settings region choose **Read calibration** and follow READY. See [ACAL contents](calibration.md).
+
+On timeout expand **Serial speed**. An empty CPS field tries 11 rates from 1200 to 921600. You can enter a custom initial baud rate. Standard CPS transfers data at 115200 after the handshake. Flash reads use HOST, normally 921600. Change this only if the device uses another known rate. The PL2303 driver on Mac may not support 921600. Changing this field cannot reconfigure the radio.
 
 ![Checking the saved flash backup](screens/en-backup.png)
 

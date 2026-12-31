@@ -1,6 +1,15 @@
 const assert=require('node:assert/strict');
-const {factoryRx,rxRecord,rxLoad}=require('../web/calibration.js');
+const {calibrationBackup,openCalibration,factoryRx,rxRecord,rxLoad}=require('../web/calibration.js');
 const data=require('./fixture.cjs')(), base=factoryRx(data.buffer);
+const acal=calibrationBackup(data.buffer).bytes;
+assert.equal(acal.length,8292);
+assert.deepEqual(openCalibration(acal.buffer).base,base);
+assert.deepEqual(calibrationBackup(data.buffer.slice(0x3a0000)).bytes,acal);
+for(const i of [0,4,8,8199,8200,8287,8291]){
+  const broken=acal.slice();broken[i]^=1;
+  assert.throws(()=>openCalibration(broken.buffer));
+}
+assert.throws(()=>openCalibration(acal.buffer.slice(1)));
 assert.equal(base.bands,2);
 assert.equal(base.trim,500);
 assert.equal(base.hz,50);

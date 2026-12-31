@@ -1,6 +1,13 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const strings = {
+  rates:['Serial speed · Auto / manual','Скорость порта · Авто / вручную'],
+  cpsRate:['CPS handshake, baud','Начальная скорость CPS, бод'],
+  hostRate:['Flash / HOST, baud','Flash / HOST, бод'],
+  rateHint:['Leave CPS empty for automatic detection. Data transfer uses 115200. HOST normally requires 921600. Manual rates must be supported by the radio and driver.','Оставьте CPS пустым для автопоиска. Данные передаются на 115200. Для HOST обычно требуется 921600. Ручную скорость должны поддерживать рация и драйвер.'],
+  badRate:['Enter a positive integer baud rate.','Укажите скорость целым положительным числом.'],
+  probe:['Checking CPS speed','Проверка скорости CPS'],
+  transferTimeout:['CPS replied but data transfer timed out at 115200.','CPS ответил, но данные на скорости 115200 не получены вовремя.'],
   support:['Support Aleonic','Поддержать Aleonic'],
   splash:['Boot screen · lab build','Заставка · тестовая сборка'],
   guide:['Illustrated guide','Гайд со скриншотами'],
@@ -43,8 +50,17 @@ const strings = {
   browserLog:['No data goes to a server. Select a port to start or open a local file.','Данные не отправляются на сервер. Выберите порт или откройте локальный файл.'],
 
   cal:['Calibration','Калибровка'],calTitle:['Receiver adjustments','Поправки приёмника'],
-  calIntro:['Open a 4 MiB backup. The factory data stays unchanged. Preview and save an RX profile locally. Applying profiles on the radio is not yet available.','Откройте копию Flash 4 МиБ. Заводские данные остаются без изменений. Здесь можно рассчитать поправки и сохранить профиль на компьютере. Применение на рации пока недоступно.'],
-  openFlash:['Open flash backup','Открыть копию Flash'],factory:['Factory values · read only','Заводские значения · только чтение'],
+  calIntro:['Choose the USB port, click Read calibration and wait for READY. Switch off for 3 seconds, then on. Or open a 4 MiB dump or ACAL file.','Выберите USB-порт, нажмите «Считать калибровки» и дождитесь READY. Выключите рацию на 3 секунды и включите. Можно открыть копию Flash 4 МиБ или файл ACAL.'],
+  readCal:['Read calibration','Считать калибровки'],
+  saveCal:['Save calibration backup','Сохранить копию калибровок'],
+  calDetail:['ACAL stores the tuning data and image rejection table. Verify the download before disconnecting. RX offsets below are a separate local profile. No restore or write to the radio.','В ACAL сохраняются параметры настройки и таблица подавления зеркального канала. Сверьте файл до отключения. Поправки RX ниже сохраняются в отдельный профиль. Записи в рацию и восстановления нет.'],
+  calReady:['Calibration read twice. Save the ACAL file under Calibration.','Калибровки считаны дважды. Сохраните файл ACAL в разделе «Калибровка».'],
+  readMemory:['Read Aleonic flash','Считать из Flash Aleonic'],
+  fromMemory:['Flash · read only','Flash · только чтение'],
+  fromRadio:['Radio · two matching reads','Рация · два чтения совпали'],
+  hostTimeout:['No HOST response. Check the power cycle after READY and driver support for the selected baud rate.','Нет ответа HOST. Проверьте включение после READY и поддержку выбранной скорости драйвером.'],
+  noCps:['No standard CPS response. For Aleonic choose Read Aleonic flash and follow READY.','Нет ответа штатного CPS. Для Aleonic нажмите «Считать из Flash Aleonic» и следуйте подсказке READY.'],
+  openFlash:['Open flash or ACAL','Открыть Flash или ACAL'],factory:['Factory values · read only','Заводские значения · только чтение'],
   hz:['RX frequency offset, Hz','Поправка частоты RX, Гц'],
   db:['Displayed RSSI offset, dB','Поправка индикации RSSI, дБ'],
   saveRx:['Save RX profile','Сохранить профиль RX'],loadRx:['Open profile','Открыть профиль'],
@@ -62,8 +78,8 @@ const strings = {
   nextText:['Use a charged battery and stable power. After installation, check cold boot and open CPS to configure channels.','Зарядите аккумулятор и обеспечьте стабильное питание. После установки проверьте холодный пуск и откройте CPS для настройки каналов.'],
   flash:['Install firmware…','Установить прошивку…'],
   editor:['Channel settings','Настройка каналов'],
-  cpsHelp:['Open a local AUCTUSA6 backup or read from a supported radio after normal startup. Edit names using up to 16 printable ASCII characters. With Web Serial, edit RX in the same band. TX stays unchanged. Save and verify the original CPS first.','Откройте копию AUCTUSA6 или считайте совместимую рацию после обычного включения. Названия содержат до 16 печатных символов ASCII. В Web Serial можно менять RX в том же диапазоне. TX не меняется. Сначала сохраните и сверьте исходный CPS.'],
-  read:['Read channels','Считать каналы'],import:['Open backup','Открыть копию'],
+  cpsHelp:['Aleonic · Select the port, click Read Aleonic flash, wait for READY, switch off for 3 seconds and turn on. This reads saved channels only. Standard CPS uses normal startup. Open a CPS file or a 4 MiB dump to work offline.','Aleonic · Выберите порт, нажмите «Считать из Flash Aleonic», дождитесь READY, выключите рацию на 3 секунды и включите. Так читаются сохранённые каналы. Для штатного CPS включите рацию обычным способом. Без кабеля откройте CPS или копию Flash 4 МиБ.'],
+  read:['Read standard CPS','Считать штатный CPS'],import:['Open backup','Открыть копию'],
   name:['Name','Название'],mode:['Mode','Режим'],export:['Export CSV','Сохранить CSV'],save:['Save to radio…','Записать в рацию…'],
   log:['Activity','Журнал'],privacy:['Your backups stay on this computer. The splash shows a development version.','Копии остаются на компьютере. На заставке показана версия для разработки.'],
   offline:['File mode. Cable access requires the local lab adapter.','Режим файлов. Для работы по кабелю нужен локальный адаптер.'],
@@ -95,7 +111,7 @@ function render() {
   for(const id of ['read','backup','file']) $(id).disabled=id==='file'?!!state?.busy:!state||state.busy;
   $('flash').disabled=!(state?.write && state.ready && !state.busy);
   $('rename').disabled=!(live && state?.write && !state.busy);
-  $('portBar').hidden=$('first').hidden=bridge;
+  $('rates').hidden=$('portBar').hidden=$('first').hidden=bridge;
   if(!bridge)renderSerial();
   $('feedback').textContent=notice;
   $('feedback').hidden=!notice||bridge;
@@ -125,11 +141,11 @@ function table(data,fromRadio) {
   $('rows').hidden=!rows.length;
   render();
 }
-function parse(buffer) {
+function parse(buffer,raw=false) {
   const view=new DataView(buffer);
   const text=(i,n)=>new TextDecoder().decode(new Uint8Array(buffer,i,n)).split('\0')[0];
-  const h=0x304;
-  if(buffer.byteLength!==101996 || text(0,8)!=='AUCTUSA6'|| text(h+24,6)!=='BF1802'||text(h+96,6)!=='230MHz')throw Error(t('invalid'));
+  const h=raw?0:0x304;
+  if(buffer.byteLength!==101224+h || (!raw&&text(0,8)!=='AUCTUSA6')|| text(h+24,6)!=='BF1802'||text(h+96,6)!=='230MHz')throw Error(t('invalid'));
   const result=[];
   for(let i=0;i<1024;i++){
     const p=h+0x734c+44*i, mode=view.getUint8(p+2),rx=view.getUint32(p+4,true);
@@ -143,8 +159,9 @@ $('file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   direct.cps=null;direct.cpsConfirmed=false;
   try {
-    if(file.size!==101996)throw Error(t('invalid'));
-    const data=parse(await file.arrayBuffer());notice=file.name;table(data,false);
+    if(![4194304,101996,101224].includes(file.size))throw Error(t('invalid'));
+    const bytes=await file.arrayBuffer();
+    const data=file.size===4194304?parse(nvFile(bytes,3,101224).buffer,true):parse(bytes,file.size===101224);notice=file.name;table(data,false);
   } catch(err){notice=err.message;table([],false);}
   e.target.value='';
 };
@@ -201,10 +218,36 @@ for(const id of ['fw','cps','cal'])$(id).onclick=()=>{
   $('firmware').hidden=id!=='fw';$('editor').hidden=id!=='cps';$('calibration').hidden=id!=='cal';
   for(const tab of ['fw','cps','cal'])$(tab).setAttribute('aria-pressed',String(tab===id));
 };
-let factory=null;
+let factory=null,calCopy=null,calOrigin='';
+function resetCalibration(){
+  factory=calCopy=null;calOrigin='';$('settings').hidden=true;
+}
+function showCalibration(copy,origin){
+  factory=copy.base;calCopy=copy.bytes;calOrigin=origin;
+  offsets(0,0);$('settings').hidden=false;
+}
+$('saveCal').onclick=()=>{
+  if(calCopy)download(calCopy,'Aleonic-DR1802U-'+factory.tag.toString(16).padStart(8,'0')+'-'+Date.now()+'.acal');
+};
+$('verifyCal').onchange=async e=>{
+  const file=e.target.files[0],source=calCopy;e.target.value='';
+  if(!file||!source)return;
+  try{
+    Radio.check(file.size===8292,'invalid');
+    const copy=openCalibration(await file.arrayBuffer());
+    Radio.check(source===calCopy&&Radio.equal(source,copy.bytes),'wrong');
+    notice=t('backupOk');
+  }catch{notice=t('invalid');}
+  render();
+};
+for(const id of ['readMemory','readCal']){
+  $(id).hidden=bridge;
+  $(id).onclick=()=>serialAction(id);
+}
 function previewRx(){
   if(!factory)return;
   const f=factory;
+  $('calSource').textContent=(calOrigin===null?t('fromRadio'):calOrigin)+' · ACAL · '+f.tag.toString(16).padStart(8,'0');
   $('values').textContent=t('bands')+' · '+f.bands+' · DAC '+f.trim+' · '+f.hz+' Hz · RSSI '+f.rssi+' dB · LNA '+f.lna+' dB';
   const hz=$('delta').valueAsNumber, db=$('level').valueAsNumber;
   try {
@@ -221,10 +264,11 @@ $('delta').oninput=$('level').oninput=previewRx;
 $('resetRx').onclick=()=>{notice='';offsets(0,0);render();};
 $('dump').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
-  factory=null;$('settings').hidden=true;
+  resetCalibration();
   try{
-    if(file.size!==4194304)throw Error();
-    factory=factoryRx(await file.arrayBuffer());offsets(0,0);$('settings').hidden=false;notice=file.name;
+    if(![4194304,8292].includes(file.size))throw Error();
+    const bytes=await file.arrayBuffer();
+    showCalibration(file.size===8292?openCalibration(bytes):calibrationBackup(bytes),file.name);notice=file.name;
   }catch{notice=t('invalid');}
   e.target.value='';render();
 };
@@ -250,8 +294,8 @@ function renderSerial(){
   $('access').textContent=t(busy?'busy':linked?'selected':'offlinePort');
   $('version').textContent=d.plan?.version||'—';
   $('base').textContent=d.backup?'4 MiB':'—';
-  $('backup').disabled=$('read').disabled=!canRead;
-  for(const id of ['match','file','confirmCps','dump','loadRx','download','saveOriginal','export'])$(id).disabled=busy;
+  $('readMemory').disabled=$('readCal').disabled=$('backup').disabled=$('read').disabled=!canRead;
+  for(const id of ['cpsRate','hostRate','saveCal','verifyCal','match','file','confirmCps','dump','loadRx','download','saveOriginal','export'])$(id).disabled=busy;
   $('proof').hidden=!d.backup;
   $('cpsCopy').hidden=!d.cps;
   $('flash').disabled=!(canWrite&&d.confirmed&&d.plan);
@@ -273,8 +317,8 @@ function download(data,name){
 function detach(){
   direct.port=direct.backup=direct.plan=direct.cps=null;
   direct.confirmed=direct.cpsConfirmed=false;
-  if(live)table([],false);
-  factory=null;$('settings').hidden=true;
+  table([],false);
+  resetCalibration();
   $('hash').textContent='';
 }
 $('connect').onclick=async()=>{
@@ -292,7 +336,7 @@ navigator.serial?.addEventListener('disconnect',e=>{
   notice=t('unplugged');render();
 });
 $('download').onclick=()=>download(direct.backup,'Aleonic-Flash-'+Date.now()+'.bin');
-$('saveOriginal').onclick=()=>download(direct.cps,'Aleonic-CPS-'+Date.now()+'.bin');
+$('saveOriginal').onclick=()=>download(direct.cps,'Aleonic-CPS-'+Date.now()+(direct.cps.length===101224?'.acps':'.bin'));
 for(const [id,key,flag] of [['match','backup','confirmed'],['confirmCps','cps','cpsConfirmed']]){
   $(id).onchange=async e=>{
     const f=e.target.files[0],source=direct[key];
@@ -330,6 +374,7 @@ async function serialAction(op){
   const d=direct;
   if(!d.port||d.busy)return;
   const link=new Radio.Link(d.port);
+  let cpsRate,hostRate;
   let uncertain=false,changes;
   try{
     if(op==='flash'||op==='rename'){
@@ -344,22 +389,35 @@ async function serialAction(op){
       if(prompt(msg+t('confirm')+' '+phrase)!==phrase)return;
     }
     d.busy=true;notice='';render();progress('selected');
-    if(op==='backup'||op==='flash'){
+    const partial=op==='readCal'||op==='readMemory';
+    if(op==='backup'||op==='flash'||partial){
       const m=new Radio.Monitor(link);
-      if(op==='backup'){
-        d.plan=d.backup=factory=null;d.confirmed=false;$('settings').hidden=true;
+      if(op!=='flash'){
+        d.plan=d.backup=d.cps=null;d.confirmed=d.cpsConfirmed=false;
+        resetCalibration();table([],false);
         render();
       }
-      await m.enter(()=>progress('boot'));
-      if(op==='backup'){
-        const first=await m.readFlash(0,1024,(i,n)=>progress('reading',i,n));
-        const second=await m.readFlash(0,1024,(i,n)=>progress('second',i,n));
+      hostRate=op==='flash'?921600:Radio.baud($('hostRate').value)??921600;
+      await m.enter(()=>{progress('boot');$('stage').textContent+=' · HOST '+hostRate;},hostRate);
+      if(op!=='flash'){
+        const start=partial?0x3a0:0,count=1024-start;
+        const first=await m.readFlash(start,count,(i,n)=>progress('reading',i,n));
+        const second=await m.readFlash(start,count,(i,n)=>progress('second',i,n));
         await m.leave();
         Radio.check(Radio.equal(first,second),'changed');
+        if(op==='readMemory'){
+          const raw=nvFile(first.buffer,3,101224);
+          const data=parse(raw.buffer,true);
+          try{showCalibration(calibrationBackup(first.buffer),null);}catch{resetCalibration();}
+          d.cps=raw;table(data,false);notice=t('fromMemory')+' · '+t('saveFirst');return;
+        }
+        if(op==='readCal'){
+          showCalibration(calibrationBackup(first.buffer),null);notice=t('calReady');return;
+        }
         d.backup=first;
         $('hash').textContent='SHA-256 · '+await Radio.digest(first);
         try{
-          factory=factoryRx(first.buffer);offsets(0,0);$('settings').hidden=false;
+          showCalibration(calibrationBackup(first.buffer),null);
         }catch{notice=t('calError');return;}
         d.plan=await Installer.select(first,approvedReleases);
         notice=t('saveFirst');
@@ -373,8 +431,14 @@ async function serialAction(op){
       }
     }else if(op==='read'){
       d.cps=null;d.cpsConfirmed=false;table([],false);
-      const raw=await Radio.readCps(link,(i,n)=>progress('cpsRead',i,n));
-      d.cps=raw;table(parse(raw.buffer),true);notice=t('saveFirst');
+      const rate=Radio.baud($('cpsRate').value);
+      const raw=await Radio.readCps(link,(i,n)=>progress('cpsRead',i,n),Radio.wait,{
+        rate,auto:rate===null,
+        probe:value=>{$('stage').textContent=t('probe')+' · '+value;},
+        found:value=>{cpsRate=value;progress('cpsRead');}
+      });
+      d.cps=raw;table(parse(raw.buffer),cpsRate===9600);
+      notice='CPS · '+cpsRate+' → 115200 · '+t('saveFirst');
     }else{
       d.cpsConfirmed=false;
       const raw=await Radio.writeCps(link,d.cps,changes,(key,i,n)=>{
@@ -389,6 +453,8 @@ async function serialAction(op){
     }
   }catch(e){
     notice=reportError(e);
+    if(op==='read'&&e.message==='timeout')notice=t(cpsRate?'transferTimeout':'noCps');
+    if(hostRate)notice='HOST '+hostRate+' · '+(e.message==='timeout'?t('hostTimeout'):notice);
     if(uncertain){d.failed=true;notice+=' '+t('unconfirmed');}
     if(op==='flash')d.confirmed=false;
   }finally{
@@ -404,6 +470,7 @@ if(!bridge){
   });
 }
 
+for(const rate of Radio.speeds)$('baudList').append(new Option(String(rate)));
 $('lang').onclick=()=>{lang=1-lang;render();};
 render();
 if(bridge){refresh();setInterval(refresh,1200);}

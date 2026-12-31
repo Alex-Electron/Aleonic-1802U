@@ -23,6 +23,10 @@
 </div></aside>
 <article>
 <div id="portBar"><button id="connect" class="primary" data-i="connect"></button><span id="portStatus" role="status"></span></div>
+<details id="rates"><summary data-i="rates"></summary>
+<label><span data-i="cpsRate"></span><input id="cpsRate" placeholder="Auto" inputmode="numeric" list="baudList"></label>
+<label><span data-i="hostRate"></span><input id="hostRate" placeholder="921600" inputmode="numeric" list="baudList"></label>
+<datalist id="baudList"></datalist><p data-i="rateHint"></p></details>
 <p id="blocked" hidden role="alert" data-i="interrupted"></p>
 <p id="feedback" hidden></p>
 <p id="previewNote" data-i="previewNote"></p>
@@ -41,20 +45,26 @@
 </section>
 <section id="editor" hidden>
 <h1 data-i="editor"></h1><p data-i="cpsHelp"></p>
-<button class="primary" id="read" data-i="read"></button>
-<label class="file"><span data-i="import"></span><input type="file" id="file" accept=".bin,.accps"></label>
+<button class="primary" id="readMemory" data-i="readMemory"></button>
+<button id="read" data-i="read"></button>
+<label class="file"><span data-i="import"></span><input type="file" id="file" accept=".bin,.accps,.acps"></label>
 <div id="cpsCopy" hidden><button id="saveOriginal" data-i="original"></button>
-<label class="file"><span data-i="match"></span><input id="confirmCps" type="file" accept=".bin"></label></div>
+<label class="file"><span data-i="match"></span><input id="confirmCps" type="file" accept=".bin,.acps"></label></div>
 <div id="rows" hidden><div class="scroll"><table><thead><tr><th>#</th><th data-i="name"></th><th>RX MHz</th><th>TX MHz</th><th data-i="mode"></th></tr></thead><tbody></tbody></table></div>
 <button id="export" data-i="export"></button> <button id="rename" disabled data-i="save"></button></div>
 </section>
 <section id="calibration" hidden>
 <h1 data-i="calTitle"></h1>
 <p data-i="calIntro"></p>
-<label class="file"><span data-i="openFlash"></span><input id="dump" type="file" accept=".bin"></label>
+<button class="primary" id="readCal" data-i="readCal"></button>
+<label class="file"><span data-i="openFlash"></span><input id="dump" type="file" accept=".bin,.acal"></label>
 <div id="settings" hidden>
 <h2 data-i="factory"></h2>
 <p id="values"></p>
+<output id="calSource"></output>
+<button id="saveCal" class="primary" data-i="saveCal"></button>
+<label class="file"><span data-i="match"></span><input id="verifyCal" type="file" accept=".acal"></label>
+<p data-i="calDetail"></p>
 <label><span data-i="hz"></span><input id="delta" type="number" step="1" min="-2500" max="2500" value="0" required></label>
 <label><span data-i="db"></span><input id="level" type="number" step="1" min="-20" max="20" value="0" required></label>
 <p id="preview" aria-live="polite"></p>

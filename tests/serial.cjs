@@ -18,7 +18,7 @@ class CPS {
   close(){}
   chunk(){assert(this.queue.length);return this.queue.shift();}
   write(b){
-    if(this.rate===38400){
+    if(this.rate===38400&&b.length!==10){
       assert(b.length<=256);
       this.data.set(b,h+this.used);this.used+=b.length;
       if(this.used===101224){
@@ -41,6 +41,23 @@ class CPS {
   }
 }
 async function run(){
+  assert.equal(Radio.baud(''),null);
+  for(const x of ['0','9600.5','-1','4294967296'])assert.throws(()=>Radio.baud(x),/badRate/);
+  const probe=new CPS(),attempts=[];
+  probe.chunk=function(){if(!this.queue.length)throw Error('timeout');return this.queue.shift();};
+  probe.write=function(b){
+    if(b.length===6)return CPS.prototype.write.call(this,b);
+    assert.deepEqual(b,command(0x100,[0,1,194,0]));
+    attempts.push(this.rate);
+    if(this.rate===this.wanted)CPS.prototype.write.call(this,b);
+  };
+  probe.wanted=38401;
+  await Radio.readCps(probe,noop,noop,{rate:'38401'});
+  probe.wanted=19200;
+  await Radio.readCps(probe,noop,noop,{auto:true});
+  assert.deepEqual(attempts,[38401,9600,115200,38400,57600,19200]);
+  probe.wanted=0;
+  await assert.rejects(Radio.readCps(probe,noop,noop,{auto:true}),/noCps/);
   const link=new CPS();
   const write=()=>Radio.writeCps(link,raw,edit,(stage,n)=>{
     if(stage==='writing'&&!n)link.journal=true;

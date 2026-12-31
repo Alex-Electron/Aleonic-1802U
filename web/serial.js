@@ -81,13 +81,41 @@ const Radio = (() => {
       text(HEAD+96,6)==='230MHz' && u16(248)>0 && u16(248)<=32 &&
       u16(0x7348)>0 && u16(0x7348)<=1024,'wrongRadio');
   }
-  async function readCps(link,progress,pause=wait){
-    await link.open(9600);
-    await pause(250);
-    await link.write(command(0x100,[0,1,194,0]));
-    const header=await response(link,0x100);
-    check(header.length===15 && header[0]===1 &&
-      new DataView(header.buffer).getUint32(1)===TOTAL,'wrongRadio');
+  const speeds=[9600,115200,38400,57600,19200,230400,460800,921600,4800,2400,1200];
+  function baud(value){
+    const text=String(value).trim();
+    if(!text)return null;
+    check(/^\d+$/.test(text)&&Number(text)>0&&Number(text)<=0xffffffff,'badRate');
+    return Number(text);
+  }
+  async function readCps(link,progress,pause=wait,options={}){
+    // Probe only with a read request. Never retry a write, or switch rates
+    // once the radio has acknowledged the transfer.
+    const rates=options.auto?speeds:[baud(options.rate??9600)];
+    let header,opened=false,lastError;
+    for(const rate of rates){
+      check(rate,'badRate');
+      options.probe?.(rate);
+      try{await link.open(rate);}
+      catch(e){
+        if(!options.auto||e.name!=='NetworkError')throw e;
+        lastError=e;continue;
+      }
+      opened=true;
+      await pause(250);
+      await link.write(command(0x100,[0,1,194,0]));
+      try{header=await response(link,0x100,options.auto?(rate===9600?1800:950):3500);}
+      catch(e){
+        if(!options.auto||e.message!=='timeout')throw e;
+        await link.close();continue;
+      }
+      check(header.length===15 && header[0]===1 &&
+        new DataView(header.buffer).getUint32(1)===TOTAL,'wrongRadio');
+      options.found?.(rate);
+      break;
+    }
+    if(!opened)throw lastError;
+    check(header,'noCps');
     await pause(600);await link.open(115200);await pause(200);
     await link.write(command(0x101));
     const b=new Uint8Array(TOTAL), end=performance.now()+25000;
@@ -220,8 +248,8 @@ const Radio = (() => {
       await this.link.write(frame(131,RESET,le(value)));
       check(((await this.rd(RESET))&0xfff0000)===value,'ramMismatch');
     }
-    async enter(ready){
-      await this.link.open(921600);ready();
+    async enter(ready,rate=921600){
+      await this.link.open(rate);ready();
       await this.event(0xffffffff,120000);
       const start=performance.now();
       check(await this.rd(3,true)===128,'wrongRadio');
@@ -283,6 +311,6 @@ const Radio = (() => {
       return data;
     }
   }
-  return {Link,Monitor,frame,command,readCps,writeCps,edited,digest,equal,crc,check,wait,word,le};
+  return {speeds,baud,Link,Monitor,frame,command,readCps,writeCps,edited,digest,equal,crc,check,wait,word,le};
 })();
 if(typeof module!=='undefined')module.exports=Radio;

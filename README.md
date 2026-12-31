@@ -32,8 +32,8 @@ Independent firmware and a local radio workbench for the **Baofeng DR-1802U**. T
 
 1. Read the [new radio guide](docs/installation.md). No Python, separate CPS package or intermediate firmware is required for the web app.
 2. Open [Aleonic online](https://alex-electron.github.io/Aleonic-1802U/) or the local **web/index.html** in desktop Chrome or Edge. Attach a PL2303 programming cable with the radio off and select **Choose USB port**. Files can also be opened without a cable.
-3. **Firmware** offers a double flash read. **Channel editor · CPS** accepts AUCTUSA6 files or a direct read after normal power-on. Save and verify the original before editing the radio. Hardware validation is pending.
-4. For **Calibration**, choose **Open flash backup**. Select a raw backup from this particular radio. Change the frequency offset in Hz and the displayed signal level in dB. **Save RX profile** downloads an ARX file. **Reset offsets** restores the factory baseline in the editor.
+3. **Channel editor · CPS**. For Aleonic choose **Read Aleonic flash** and follow READY. For standard firmware start normally and choose **Read standard CPS**. Automatic baud detection and manual selection are available.
+4. **Calibration → Read calibration**. At READY turn the radio off for three seconds and back on. Save ACAL and select that file to verify it. You can also open a 4 MiB backup. RX adjustments use a separate ARX profile.
 5. For a first installation, follow the [installation and recovery guide](docs/installation.md). It separates instructions available today from steps still under qualification.
 
 ## Development
