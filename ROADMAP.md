@@ -6,5 +6,11 @@
 - [ ] Own radio processor program, filters and drivers. Replace every embedded reference constant from another unit with a validated hardware setting. Собственное радиоядро, фильтры и драйверы. Убрать все настройки, привязанные к конкретному экземпляру.
 - [ ] Integrate per-unit calibration on multiple boards. Store optional corrections separately. Проверить на нескольких рациях и хранить поправки отдельно.
 - [ ] FM, DMR and clear P25 receive audio with project-owned codecs. Check the first and last audio blocks after a mode switch. Собственный тракт приёма и декодирования, проверка начала и конца речи при смене режима.
+- [x] Experimental Web Serial backup, package checks and CPS editing. Экспериментальная работа с кабелем, резервные копии, проверки пакета и редактор CPS.
 - [ ] Independent CPS, online installer, recovery, upgrade and rollback. Собственные CPS, веб-установщик, восстановление, обновление и откат.
 - [ ] Complete the [release checklist](docs/release.md). Закрыть условия первого выпуска.
+
+<p align="center">
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+</p>

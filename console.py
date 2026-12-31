@@ -1,4 +1,4 @@
-"""Start the workbench. Hardware support requires a local lab adapter."""
+"""Start the workbench. Serve Web Serial assets on loopback or use the optional lab adapter."""
 from pathlib import Path
 import runpy
 import sys
@@ -20,7 +20,7 @@ if __name__ == '__main__':
             def __init__(self,*args,**kwargs):
                 super().__init__(*args,directory=str(root/'web'),**kwargs)
             def send_head(self):
-                if self.path not in ('/', '/calibration.js', '/style.css', '/app.js', '/index.html'):
+                if self.path not in ('/', '/calibration.js', '/style.css', '/boot.png', '/reader.js', '/serial.js', '/install.js', '/releases.js', '/app.js', '/index.html'):
                     return self.send_error(404)
                 return super().send_head()
         server=ThreadingHTTPServer(('127.0.0.1',0),Files)

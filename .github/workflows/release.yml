@@ -22,14 +22,16 @@ jobs:
           test -s dist/Aleonic.bin
           python3 tools/accept.py
           git archive --format=zip -o dist/Aleonic-source.zip HEAD
+          git archive --format=zip -o dist/Aleonic-web.zip HEAD web docs assets README.md README.ru.md LICENSE
           cd dist
-          sha256sum Aleonic.bin Aleonic-source.zip > SHA256SUMS
+          sha256sum Aleonic.bin Aleonic-source.zip Aleonic-web.zip > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: approved
           path: |
             dist/Aleonic.bin
             dist/Aleonic-source.zip
+            dist/Aleonic-web.zip
             dist/SHA256SUMS
           if-no-files-found: error
   publish:
@@ -47,4 +49,4 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "Aleonic $GITHUB_REF_NAME" Aleonic.bin Aleonic-source.zip SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --notes "[Web flasher & CPS](https://alex-electron.github.io/Aleonic-1802U/) · [Ko-fi](https://ko-fi.com/G2F222TXLI) · [DonationAlerts](https://www.donationalerts.com/r/alex_electron)" --title "Aleonic $GITHUB_REF_NAME" Aleonic.bin Aleonic-source.zip Aleonic-web.zip SHA256SUMS

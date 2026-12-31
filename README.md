@@ -2,25 +2,37 @@
 
 [Русский](README.ru.md) · [First installation](docs/installation.md) · [Calibration](docs/calibration.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
+<p align="center">
+  <img src="web/boot.png" width="320" alt="Aleonic DR-1802U"><br>
+  <em>Radio boot screen · emulator capture from build 0.17.2</em>
+</p>
+<p align="center">
+  <a href="https://alex-electron.github.io/Aleonic-1802U/"><img src="assets/launch-en.svg" alt="Open web flasher and CPS" width="480"></a>
+</p>
+<p align="center">
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+</p>
+
 Independent firmware and a local radio workbench for the **Baofeng DR-1802U**. The project is developing the receiver, hardware support, programming tools and recovery path together.
 
-**Development status — no public firmware release yet.** The current build produces modules for an emulator. Flashing them as firmware could leave the radio unable to boot. The public release will require an independent boot path and radio processor, preservation of each radio’s factory data, and documented hardware tests.
+**No public firmware yet. The online preview disables writes.** The current build produces modules for an emulator. Flashing them as firmware could leave the radio unable to boot. The public release will require an independent boot path and radio processor, preservation of each radio’s factory data, and documented hardware tests.
 
 ## What you can do today
 
 | Component | Available | Boundary |
 | --- | --- | --- |
-| [Workbench](web/index.html) | English and Russian, local file processing | Live cable operations are confined to the separate lab setup |
-| Channel editor (CPS) | Open a 101,996-byte AUCTUSA6 backup, view FM and DMR channels, edit labels and export CSV | CSV is a list for review. It does not contain a complete codeplug |
-| Calibration | Read factory values from your own 4 MiB backup, preview RX corrections and save a 16-byte profile | The public workbench does not write the radio |
+| [Workbench](https://alex-electron.github.io/Aleonic-1802U/) | English and Russian, local file processing | Direct Web Serial is experimental. The approved firmware catalog is empty |
+| Channel editor (CPS) | Open a 101,996-byte AUCTUSA6 backup, view FM and DMR channels, edit names and RX over a cable, export CSV | CSV is a list for review. It does not contain a complete codeplug |
+| Calibration | Read factory values from your own 4 MiB backup, preview RX corrections and save a 16-byte profile | Profiles are local files only |
 | [P25 Phase 1](firmware/p25/stream.c) | C4FM sync and strict network identifier validation at 48 kHz | No public voice decoder, Phase 2, trunking or transmission |
 | [Device code](firmware/calibration/receiver.c) | Read-only tuning data parser, profile validation and frequency / RSSI calculation | Pending integration with a standalone RF driver |
 
 ## Start with an empty computer
 
-1. Download the project source when it becomes available, unzip it and keep the directory structure intact. For an existing checkout, use the directory containing this README.
-2. Open **web/index.html** directly in a modern desktop browser. File mode needs no driver, account, compiler or network connection. If you have Python 3, running `python3 console.py` from the project directory also opens a local server. Close it with Ctrl+C.
-3. For **CPS**, choose **Open backup**. Use an original export with its 772-byte header. The table shows receive frequencies in MHz. Changing a name affects the exported CSV only. Keep the original file.
+1. Read the [new radio guide](docs/installation.md). No Python, separate CPS package or intermediate firmware is required for the web app.
+2. Open [Aleonic online](https://alex-electron.github.io/Aleonic-1802U/) or the local **web/index.html** in desktop Chrome or Edge. Attach a PL2303 programming cable with the radio off and select **Choose USB port**. Files can also be opened without a cable.
+3. **Firmware** offers a double flash read. **Channel editor · CPS** accepts AUCTUSA6 files or a direct read after normal power-on. Save and verify the original before editing the radio. Hardware validation is pending.
 4. For **Calibration**, choose **Open flash backup**. Select a raw backup from this particular radio. Change the frequency offset in Hz and the displayed signal level in dB. **Save RX profile** downloads an ARX file. **Reset offsets** restores the factory baseline in the editor.
 5. For a first installation, follow the [installation and recovery guide](docs/installation.md). It separates instructions available today from steps still under qualification.
 
@@ -40,3 +52,8 @@ On a Linux host with `mipsel-linux-gnu-gcc-12` and matching binutils, run `bash 
 ## Release contract
 
 Each approved version gets a matching Git tag, GitHub Release, source archive, installable binary, SHA-256 manifest and bilingual release notes. The [release checklist](docs/release.md) defines the evidence needed before tagging. Existing device-specific research builds are excluded. [MIT license](LICENSE) applies to the source tracked here. Keep service data, personal identifiers and radio backups out of public issues.
+
+<p align="center">
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+</p>

@@ -8,6 +8,11 @@ const path=require('node:path');
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.setDefaultTimeout(4000);
+    await page.addInitScript(()=>{
+      const serial=new EventTarget();
+      serial.requestPort=async()=>window.fakePort;
+      Object.defineProperty(navigator,'serial',{value:serial});
+    });
     await page.goto('file://'+path.resolve('web/index.html'));
     assert(await page.isDisabled('#flash'));
     await page.click('#cps');
@@ -16,8 +21,34 @@ const path=require('node:path');
     data[h+0x734c+2]=3;data.writeUInt32LE(433425000,h+0x734c+4);data.write('LOCAL',h+0x1234c);
     const file=(name,buffer)=>({name,buffer,mimeType:'application/octet-stream'});
     await page.setInputFiles('#file',file('CPS.bin',data));
-    await page.waitForSelector('tbody input');
-    assert.equal(await page.inputValue('tbody input'),'LOCAL');
+    await page.waitForSelector('tbody input:not(.rx)');
+    assert.equal(await page.inputValue('tbody input:not(.rx)'),'LOCAL');
+    assert(await page.isDisabled('#rename'));
+    data[h+248]=data[h+0x7348]=1;
+    await page.evaluate(bytes=>{
+      const raw=Uint8Array.from(bytes);
+      let sum=0;
+      for(let i=0;i<raw.length;i+=2)sum^=raw[i]|raw[i+1]<<8;
+      window.fakePort={
+        async open(){
+          let ctrl;
+          this.readable=new ReadableStream({start(c){ctrl=c;}});
+          this.writable=new WritableStream({write(b){
+            if(b[3]===0)ctrl.enqueue(Radio.command(0x8100,[1,0,1,142,108,...Array(8).fill(0),sum,sum>>>8]));
+            else if(b[3]===1)ctrl.enqueue(raw);
+            else throw Error('unexpected write');
+          }});
+        },async setSignals(){},async close(){}
+      };
+    },[...data]);
+    await page.click('#connect');await page.click('#read');
+    await page.waitForSelector('#saveOriginal');
+    await page.setInputFiles('#confirmCps',file('wrong.bin',Buffer.alloc(data.length)));
+    assert(await page.isDisabled('#rename'));
+    await page.setInputFiles('#confirmCps',file('right.bin',data));
+    await page.waitForFunction(()=>!document.querySelector('#rename').disabled);
+    await page.fill('input.rx','433.500');
+    await page.click('#connect');
     assert(await page.isDisabled('#rename'));
     await page.click('#cal');
     await page.setInputFiles('#dump',file('Test.bin',require('./fixture.cjs')()));

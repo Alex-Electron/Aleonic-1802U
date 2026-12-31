@@ -34,3 +34,27 @@ input{font:inherit;width:100%;min-width:132px;border:1px solid #c6d5e0;border-ra
 :focus-visible,.file:focus-within{outline:3px solid #d78300;outline-offset:2px}
 @media(max-width:820px){main{display:block}header span,.screen svg{display:none}.screen{padding:12px}aside p{margin:10px 0 0}#version{padding:0}article{min-width:0}header{padding:14px 0}.scroll{font-size:14px}}
 nav{flex-wrap:wrap;gap:6px}#settings label:not(.file){display:block;margin:14px 0}#settings input[type=number]{display:block;max-width:14em;margin-top:5px}
+[hidden]{display:none!important}
+#portBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#portStatus,#eligibility{font-size:14px;color:#3b5c72}
+#proof,#cpsCopy{margin-top:12px}
+#hash{display:block;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;padding:12px;background:#edf5fa}
+#activity{position:sticky;bottom:0;padding:14px;background:#e4f5ff;border-left:4px solid #11608f}
+progress{display:block;width:100%;margin-top:8px;accent-color:#11608f}
+input.rx{min-width:118px}
+input[readonly]{border-color:transparent;background:transparent}
+.file:has(:disabled){opacity:.5;pointer-events:none}
+
+#feedback,#blocked{padding:10px 14px;background:#fff2da;border-left:4px solid #9a5706;overflow-wrap:anywhere}
+
+.boot{display:block;width:100%;height:auto;margin:18px auto 8px;image-rendering:pixelated;border-radius:6px}
+.screen hr{border:0;border-top:1px solid #285273;margin:16px 0}
+#version{font-size:28px;letter-spacing:0;padding:0}
+.support{font-size:14px}
+.support a{color:#bceffb}
+.support div{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.support div a{padding:9px 12px;border-radius:7px;font-weight:700;text-decoration:none;color:#fff}
+.kofi{background:#086a9d}.da{background:#b43e14}
+.support a:hover{text-decoration:underline}
+#previewNote{padding:10px 12px;background:#fff3dd;color:#704112;border-radius:7px;font-size:14px;margin:12px 0}
+@media(max-width:820px){.boot{width:128px}.screen{text-align:center}.screen hr,.screen small[data-i=package],#version:empty{display:none}.support{margin-top:14px}.support div{margin:6px 0}.screen .line:last-child{display:none}#version{font-size:16px}}

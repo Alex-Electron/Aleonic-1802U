@@ -6,6 +6,11 @@ for name in filter(None,files):
     path=Path(name)
     if path.is_symlink() or 'private' in path.parts:
         raise SystemExit('Private path or symlink: '+name)
+    if name=='web/boot.png' or re.fullmatch(r'docs/screens/(en|ru)-(start|backup|channels|calibration)\.png',name):
+        data=path.read_bytes()
+        if len(data)>1000000 or not data.startswith(b'\x89PNG\r\n\x1a\n') or not data.endswith(b'IEND\xaeB`\x82'):
+            raise SystemExit('Invalid screenshot: '+name)
+        continue
     if path.suffix.lower() not in {'.c','.h','.py','.sh','.js','.cjs','.css','.html','.md','.yml','.json','.svg','.s','.ld'} and name not in {'.gitignore','.gitattributes','LICENSE','VERSION','Makefile'}:
         raise SystemExit('Unreviewed file type: '+name)
     data=path.read_bytes()

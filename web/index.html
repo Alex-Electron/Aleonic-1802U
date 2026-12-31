@@ -9,25 +9,43 @@
 <aside>
 <div class="screen">
 <div class="line"><b>DR-1802U</b><span id="access">Offline</span></div>
-<svg viewBox="0 0 320 105" aria-hidden="true"><defs><pattern id="grid" width="16" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H16" stroke="#285273" fill="none"/></pattern></defs><rect width="320" height="100" fill="url(#grid)"/><path d="M0 90l18-2 7-6 6 7 11 1 4-9 5 5 8-20 5-12 5 15 5 15 7-5 7 9 23 1 7-5 7 4 7-12 8 2 6-16 5-35 3 6 6-20 4 16 6-8 5 37 6 9 5 14 7-6 8 10 16 4 15-6 7 3 7-19 4 6 9-30 6 28 6 12 7-5 8 10 14-4 20 4" fill="none" stroke="#83e4f8" stroke-width="2"/><path stroke="#ffbf64" d="M160 0V102"/></svg>
+<img class="boot" src="boot.png" width="480" height="384" alt="Aleonic · DR-1802U">
+<small data-i="splash"></small><hr>
 <small data-i="package"></small><div id="version">—</div>
 <div class="line"><span data-i="base"></span><b id="base">—</b></div>
 </div>
 <p data-i="privacy"></p>
-</aside>
+<div class="support">
+<strong data-i="support"></strong>
+<div><a class="kofi" href="https://ko-fi.com/G2F222TXLI" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+<a class="da" href="https://www.donationalerts.com/r/alex_electron" target="_blank" rel="noopener noreferrer">♥ DonationAlerts</a></div>
+<a id="guide" target="_blank" rel="noopener noreferrer" data-i="guide"></a> · <a href="https://github.com/Alex-Electron/Aleonic-1802U" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div></aside>
 <article>
+<div id="portBar"><button id="connect" class="primary" data-i="connect"></button><span id="portStatus" role="status"></span></div>
+<p id="blocked" hidden role="alert" data-i="interrupted"></p>
+<p id="feedback" hidden></p>
+<p id="previewNote" data-i="previewNote"></p>
 <nav><button id="fw" aria-pressed="true" data-i="fw"></button><button id="cps" aria-pressed="false" data-i="cps"></button><button id="cal" aria-pressed="false" data-i="cal"></button></nav>
 <section id="firmware">
-<h1 data-i="title"></h1><p data-i="intro"></p>
+<div id="first"><h1 data-i="first"></h1><p data-i="startHelp"></p></div>
+<h2 data-i="title"></h2><p data-i="intro"></p>
 <button id="backup" class="primary" data-i="backup"></button>
+<div id="proof" hidden>
+<output id="hash"></output>
+<button id="download" data-i="download"></button>
+<label class="file"><span data-i="match"></span><input id="match" type="file" accept=".bin"></label>
+</div>
 <h2 data-i="next"></h2><p data-i="nextText"></p>
-<button id="flash" data-i="flash" disabled></button>
+<p id="eligibility"></p><button id="flash" data-i="flash" disabled></button>
 </section>
 <section id="editor" hidden>
 <h1 data-i="editor"></h1><p data-i="cpsHelp"></p>
 <button class="primary" id="read" data-i="read"></button>
 <label class="file"><span data-i="import"></span><input type="file" id="file" accept=".bin,.accps"></label>
-<div id="rows" hidden><div class="scroll"><table><thead><tr><th>#</th><th data-i="name"></th><th>RX MHz</th><th data-i="mode"></th></tr></thead><tbody></tbody></table></div>
+<div id="cpsCopy" hidden><button id="saveOriginal" data-i="original"></button>
+<label class="file"><span data-i="match"></span><input id="confirmCps" type="file" accept=".bin"></label></div>
+<div id="rows" hidden><div class="scroll"><table><thead><tr><th>#</th><th data-i="name"></th><th>RX MHz</th><th>TX MHz</th><th data-i="mode"></th></tr></thead><tbody></tbody></table></div>
 <button id="export" data-i="export"></button> <button id="rename" disabled data-i="save"></button></div>
 </section>
 <section id="calibration" hidden>
@@ -45,9 +63,14 @@
 <button id="resetRx" data-i="resetRx"></button>
 </div>
 </section>
+<div id="activity" hidden><span id="stage" role="status"></span><progress id="progress" max="1" value="0"></progress></div>
 <footer><h2 data-i="log"></h2><pre role="status"></pre></footer>
 </article>
 </main>
 <script src="calibration.js"></script>
+<script src="reader.js"></script>
+<script src="serial.js"></script>
+<script src="install.js"></script>
+<script src="releases.js"></script>
 <script src="app.js"></script>
 </html>

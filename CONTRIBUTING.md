@@ -5,3 +5,8 @@ Use short topic branches and explain the hardware revision, observed behaviour, 
 Use original implementations. Record the provenance of generated assets and constants. Keep tests synthetic. Any change to the memory map needs a sector allowlist, refusal cases, a recovery test and a full before/after comparison. A change to radio settings must preserve unrelated bytes.
 
 Version numbers have three numeric parts. Increase the first for a major release, the second for a substantial change and the third for smaller iterations. Reset lower components to zero. Boot slot counters are independent. See [release checklist](docs/release.md).
+
+<p align="center">
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+</p>

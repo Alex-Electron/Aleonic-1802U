@@ -1,36 +1,54 @@
-# First installation and recovery
+# First use of Aleonic on a Baofeng DR-1802U
 
 [Русский](installation.ru.md) · [Home](../README.md)
 
-**Stop before writing. There is no approved image or public cable installer yet.** A radio running an unknown firmware must remain unchanged. The procedure below is the installation contract for the first release. Each pending operation must pass on real hardware before the release is posted.
+**Development preview.** Browser tests use a simulated port. Cable operation and a first installation from factory firmware still need hardware validation. The catalog is empty and installation is locked. Use local files until qualification. The following procedure is for bench testing and the future approved release.
 
-## If your radio is fresh out of the box
+**[Open web flasher and CPS](https://alex-electron.github.io/Aleonic-1802U/)**
 
-**You can check the cable today. Skip intermediate firmware.** Direct installation from factory firmware has not yet been verified. Do not install Night as a preparation step. If you have no backup, skip **Open flash backup**. It opens an existing file and cannot read the radio.
+Online writes are disabled. Screenshots use Chromium with a simulated port and synthetic data. Do not copy the example values to your radio.
 
-1. Turn off the radio and leave it disconnected. Connect only the DR-1802U USB programming cable to your computer. A power-only cable will not work.
-2. Look for a new port. On Windows, open Device Manager → Ports (COM & LPT). On macOS, run `ls /dev/cu.*` in Terminal. On Linux, run `ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null`. Compare the list before and after connecting. Port numbers vary.
-3. If no port appears, try another USB socket and check the driver for the actual cable chipset. Resolve driver warnings and disconnect duplicate adapters. A new port confirms cable detection only.
-4. If you already use compatible channel programming software (CPS), you can read and save your channels. No settings write is needed. A channel export and a complete flash backup are different files. There is no need to install CPS just for Aleonic at this stage.
-5. **Stop here.** The public project cannot yet make the first full backup over the cable and install Aleonic on a factory radio. A disabled read button is expected in file mode.
+![Open web flasher and CPS](screens/en-start.png)
 
-After publication, start at [Aleonic Releases](https://github.com/Alex-Electron/Aleonic-1802U/releases). Choose a package explicitly supporting first installation from your starting version. Do not use a source archive, a module binary or a memory image from another radio.
+## 1. Prepare the computer and radio
 
-## Before connecting anything
+- Check the **DR-1802U** label and note the firmware version if available. Charge the battery, plug in the computer and prevent sleep.
+- Use a side programming cable for this model. The current port filter accepts PL2303 USB ID `067B:2303`. A charging lead cannot program the radio. Connect just one adapter. Keep PTT released.
+- Open [the workbench](https://alex-electron.github.io/Aleonic-1802U/) or use the link from an [approved release](https://github.com/Alex-Electron/Aleonic-1802U/releases) in desktop Chrome or Edge. For local use extract **Aleonic-web.zip** completely and open **web/index.html**. This file is also in the source checkout. Choose **English** if needed. No Python, separate programming software, compiler or intermediate firmware is required.
+- With power off, fully seat the side plugs and connect USB. Close other serial tools. Click **Choose USB port** and grant access to the newly connected port. This selects the cable. The application checks radio compatibility separately.
 
-1. Check the label for **DR-1802U**. Similar names and cases do not establish compatibility. Record the board revision and current firmware version when available.
-2. Have a charged battery, stable power, space for several backups and the correct programming cable. The lab cable uses a PL2303 USB serial interface (067B:2303). A matching USB identifier alone does not identify a radio.
-3. Start in file mode by opening web/index.html. It works without installing tools. To inspect an existing backup use Calibration. The CPS tab needs a separate codeplug file.
-4. When a release is available, use the package for the exact revision and follow its driver instructions. In the extracted directory compare the manifest with `shasum -a 256 -c SHA256SUMS` on macOS, `sha256sum -c SHA256SUMS` on Linux, or `Get-FileHash .\Aleonic.bin -Algorithm SHA256` in Windows PowerShell. A mismatch stops the installation.
+If no port appears, unplug and reconnect USB. Check Device Manager → Ports (COM & LPT) on Windows, `ls /dev/cu.*` on macOS or `ls /dev/ttyUSB*` on Linux. Check the connector and obtain the matching PL2303 driver from the cable manufacturer if needed. If port selection is disabled, check browser Web Serial support and use the official HTTPS page on GitHub Pages. Stop if the adapter fails at 921600 baud.
 
-## On-device steps pending qualification
+## 2. Save two files for this unit
 
-- Close any software using the port. Connect one cable. The installer must identify the radio and its memory layout before allowing an operation.
-- Read the entire 4,194,304-byte Flash twice before the first write. Verify sector checksums, compare the two reads and keep a second copy off the computer. Also export the settings. A CPS export cannot restore calibration.
-- Require a successful read of the tuning file and image rejection table. Verify that the proposed changes exclude factory data and settings. Reject unknown layouts and demonstrate the recovery path before writing.
-- Rehearse the plan, explicitly approve the exact version, keep the radio powered, and wait for full readback. Compare every sector to the expected result, including all preserved regions.
-- After verification, power off and cold boot. Check version, display, keys, settings, FM, DMR and P25 reception, audio, and a second cold boot. Compare the original calibration with another read.
+1. Power on normally, wait for startup and select **Channel editor · CPS → Read channels**. Choose **Save original CPS**, then **Verify saved file** and select that 101,996-byte download. CSV is a channel list only.
+2. Switch off. Under **Firmware**, click **Read flash & check layout**. Wait for **READY**, keep power off for three seconds and turn on. Keep the tab active. The app reads twice, checks each sector and compares the two copies.
+3. Click **Save 4 MiB backup**. Record the displayed SHA-256. Choose **Verify saved file** and select that 4,194,304-byte download for a byte comparison. Keep both originals on separate storage. They may contain personal data. Never attach backups to public issues.
+4. Check **Calibration** for recognized factory values. Stop if reading fails, backups differ, calibration is unknown or no compatible package is available. Never use another unit's image.
 
-## If something goes wrong
+![Checking the saved flash backup](screens/en-backup.png)
 
-Before any write, cancel on unknown hardware, inconsistent reads or a missing backup. If a write has started and the outcome is uncertain, keep power connected, preserve the journal and stop. Never retry blindly, format storage or copy another unit's Flash. Use only a recovery procedure verified for that release. A recovery sequence for the independent image has yet to be demonstrated.
+## 3. Install only after release approval
+
+Check the release notes for direct installation from your current version. The app automatically matches the radio to a reviewed package. Installation stays disabled without a match. Arbitrary BIN files and module builds cannot be imported.
+
+Click **Install firmware…** and enter the displayed phrase with its version. At **READY** switch off for three seconds and turn on. The app rechecks the backup, rehearses each stage, writes and verifies protected sectors. Keep the cable, power and tab connected until the full 4 MiB readback succeeds and the operation ends. Then power cycle and check the version, display, keys, audio and reception. Read flash again and compare factory values with the original.
+
+![Channel labels and RX and TX frequencies](screens/en-channels.png)
+
+## 4. Configure the receiver
+
+- After normal startup repeat the CPS read, download and file check in step 2. Edit an existing label (1–16 printable ASCII characters) or enter RX in MHz within the same 136–174 or 400–480 MHz band in 10 Hz steps, for example `433.500000`. **TX stays at its previous frequency** even after RX changes. Check the TX column. FM/DMR mode stays unchanged.
+- **Save to radio…** rewrites the settings block. Type `SAVE CPS` to confirm. Wait for successful readback, then power cycle and read channels again to check persistence. **Open backup** is for review and export only. Imported files cannot be written to a radio.
+- Under **Calibration**, keep offsets at zero without measurements. To preview changes, open your flash backup, adjust the RX frequency and displayed RSSI offsets, then click **Save RX profile**. The ARX file is separate. **Reset offsets** restores the factory baseline in the editor. Applying ARX on the radio is pending.
+
+![Factory values and corrections](screens/en-calibration.png)
+
+## If a write is interrupted
+
+Keep power connected, preserve the tab and save the activity text. Do not retry, clear browser storage or format flash. An unconfirmed write locks further writes in this browser. Report the package version and failed stage to the maintainer. Only follow a recovery procedure verified for that release. Standalone recovery is still pending.
+
+<p align="center">
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="../assets/kofi.svg" alt="Ko-fi" height="40"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="../assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+</p>
