@@ -10,3 +10,4 @@ node tests/serial.cjs
 node tests/calibration.cjs | "$tmp/calibration"
 "${CC:-cc}" "${flags[@]}" -DHOST firmware/p25/stream.c -o "$tmp/p25"
 python3 -B tests/p25.py "$tmp/p25"
+python3 -B tests/adapter.py

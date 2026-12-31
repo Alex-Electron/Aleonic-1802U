@@ -19,6 +19,14 @@ Online writes are disabled. Screenshots use Chromium with a simulated port and s
 
 If no port appears, unplug and reconnect USB. Check Device Manager → Ports (COM & LPT) on Windows, `ls /dev/cu.*` on macOS or `ls /dev/ttyUSB*` on Linux. Check the connector and obtain the matching PL2303 driver from the cable manufacturer if needed. If port selection is disabled, check browser Web Serial support and use the official HTTPS page on GitHub Pages. Stop if the adapter fails at 921600 baud.
 
+### If Aleonic 0.18.7 is already running
+
+Choose **SCREEN → UART port → HOST** on the radio. Return home and release PTT. In **Channel editor · CPS** select **Read running Aleonic 0.18.7**. Keep the radio on and the channel unchanged. This experimental mode checks the build and reads the current settings twice from RAM. Save ACPS. Calibration still requires a flash read.
+
+For flash reads, READY means the app is waiting for startup. Within 45 seconds switch off for three seconds and turn on again. The activity panel counts incoming bytes. Zero means no incoming data. A nonzero count without a marker means the start sequence was not recognized. You can cancel the wait.
+
+**Optional macOS PL2303 check.** If 921600 fails, enable the pause before reading the running radio. With the port open run `python3 tools/pl2303.py` in the source checkout. This requires Python 3, pyserial, libusb and one PL2303. Only for HOST at 921600 with a mismatched reading, run `python3 tools/pl2303.py --set-host` and type `921600` to confirm. After `921600 8N1 OK` click **Continue reading**. For flash reads perform the check at READY before powering on. The tool changes USB adapter settings for this session. Never use it during writes or standard CPS.
+
 ## 2. Save two files for this unit
 
 1. Open **Channel editor · CPS**. For Aleonic click **Read Aleonic flash**, wait for READY, switch off for three seconds and turn on. This shows saved channels in read-only mode and exports a 101,224-byte ACPS file. For a standard radio, start normally and click **Read standard CPS**. Its AUCTUSA6 file is 101,996 bytes. Click **Save original CPS → Verify saved file** and select that download before the next read.

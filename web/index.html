@@ -44,8 +44,11 @@
 <p id="eligibility"></p><button id="flash" data-i="flash" disabled></button>
 </section>
 <section id="editor" hidden>
-<h1 data-i="editor"></h1><p data-i="cpsHelp"></p>
-<button class="primary" id="readMemory" data-i="readMemory"></button>
+<h1 data-i="editor"></h1>
+<div id="running"><label class="macHold"><input type="checkbox" id="hold"><span data-i="hold"></span></label>
+<button id="resume" hidden data-i="resume"></button><button class="primary" id="readLive" data-i="readLive"></button><p data-i="liveHelp"></p></div>
+<p data-i="cpsHelp"></p>
+<button id="readMemory" data-i="readMemory"></button>
 <button id="read" data-i="read"></button>
 <label class="file"><span data-i="import"></span><input type="file" id="file" accept=".bin,.accps,.acps"></label>
 <div id="cpsCopy" hidden><button id="saveOriginal" data-i="original"></button>
@@ -73,7 +76,7 @@
 <button id="resetRx" data-i="resetRx"></button>
 </div>
 </section>
-<div id="activity" hidden><span id="stage" role="status"></span><progress id="progress" max="1" value="0"></progress></div>
+<div id="activity" hidden><span id="stage" role="status"></span> <button id="cancelWait" hidden data-i="cancelWait"></button><progress id="progress" max="1" value="0"></progress></div>
 <footer><h2 data-i="log"></h2><pre role="status"></pre></footer>
 </article>
 </main>

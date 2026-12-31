@@ -13,7 +13,11 @@ const Radio = (() => {
     n=>n.toString(16).padStart(2,'0')).join('');
 
   class Link {
-    constructor(port){this.port=port;}
+    constructor(port){this.port=port;this.received=0;this.cancelled=false;}
+    cancel(){
+      this.cancelled=true;
+      this.reader?.cancel().catch(()=>{});
+    }
     async open(baudRate){
       if(this.opened)await this.close();
       await this.port.open({baudRate,bufferSize:262144,dataBits:8,stopBits:1,parity:'none',flowControl:'none'});
@@ -43,7 +47,9 @@ const Radio = (() => {
       try{
         const {value,done}=await Promise.race([this.reader.read(),
           new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),ms);})]);
+        check(!this.cancelled,'cancelled');
         check(!done && value,'unplugged');
+        this.received+=value.length;
         return value;
       }finally{clearTimeout(timer);}
     }
@@ -248,9 +254,48 @@ const Radio = (() => {
       await this.link.write(frame(131,RESET,le(value)));
       check(((await this.rd(RESET))&0xfff0000)===value,'ramMismatch');
     }
-    async enter(ready,rate=921600){
+    // Running 0.18.7, HOST only. These are digests of four 96-byte
+    // identification windows. This path issues only word reads.
+    async liveChannels(progress){
+      const windows=[
+        [0xa21806e0,'a4f820e1c025989e473a51b21b0f5b0e07fe134a13fa35e44a74ced927d33cc1'],
+        [0xa2176a28,'af6ff644afe440ec8af16ddf8a737c3769f338beaca15290276797b475d8ae73'],
+        [0xa2176974,'1d66dd798df2b97e2de117cc0e7cbaa4196d393b8c9f34bccb6aa7000f353b88'],
+        [0xa2155204,'e4d851df718f8289de10e8f47de3bee0dddec0a5f9f8765fec94840b46fbb933']
+      ];
+      const block=async(address,length,offset)=>{
+        const bytes=new Uint8Array(length),v=new DataView(bytes.buffer);
+        for(let i=0;i<length;i+=4){
+          check(!this.link.cancelled,'cancelled');
+          v.setUint32(i,await this.rd(address+i),true);
+          if(offset!==undefined&&i%256===0)progress(offset+i,2*SIZE);
+        }
+        return bytes;
+      };
+      for(const [address,expected] of windows)
+        check(await digest(await block(address,96))===expected,'unknownBuild');
+      const idle=async()=>check((await this.rd(0xa219d24c)&255)===0&&
+        (await this.rd(0xa1c018d0)&255)===0,'notHome');
+      await idle();
+      const raw=await block(0xa2027824,SIZE,0);
+      await idle();
+      check(equal(raw,await block(0xa2027824,SIZE,SIZE)),'changed');
+      await idle();
+      const wrapped=new Uint8Array(TOTAL);
+      wrapped.set(new TextEncoder().encode('AUCTUSA6'));wrapped.set(raw,HEAD);
+      validCps(wrapped);
+      progress(2*SIZE,2*SIZE);
+      return raw;
+    }
+    async enter(ready,rate=921600,started=()=>{}){
       await this.link.open(rate);ready();
-      await this.event(0xffffffff,120000);
+      try{await this.event(0xffffffff,45000);}
+      catch(e){
+        if(e.message!=='timeout')throw e;
+        throw Error(this.link.received?'noMarker':'noBytes');
+      }
+      check(!this.link.cancelled,'cancelled');
+      started();
       const start=performance.now();
       check(await this.rd(3,true)===128,'wrongRadio');
       for(const [a,n] of [[0x88000000,0xd9ef0045],[0x880754e8,0x37377473],

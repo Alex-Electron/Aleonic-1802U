@@ -73,3 +73,8 @@ input[readonly]{border-color:transparent;background:transparent}
 #rates label{display:inline-grid;gap:4px;margin:10px 12px 8px 0;max-width:100%}
 #rates input{max-width:14em}
 #calSource{display:block;font:13px/1.5 monospace;overflow-wrap:anywhere;margin:10px 0}
+
+.macHold{display:flex;align-items:center;gap:8px;font-size:14px;margin:12px 0}
+.macHold input{width:auto;min-width:0}
+#running{border-bottom:1px solid #d6e0e9;margin-bottom:16px}
+#cancelWait{padding:5px 10px}

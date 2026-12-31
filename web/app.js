@@ -1,6 +1,23 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const strings = {
+  hold:['Pause after opening HOST to check PL2303 speed on macOS','Пауза после открытия HOST для проверки скорости PL2303 на macOS'],
+  resume:['Continue reading','Продолжить чтение'],
+  paused:['Port open. Check PL2303 speed now, then continue.','Порт открыт. Проверьте скорость PL2303 и нажмите «Продолжить чтение».'],
+  readLive:['Read running Aleonic 0.18.7','Считать включённую Aleonic 0.18.7'],
+  liveHelp:['0.18.7 only · Leave the radio on the home screen with PTT released and SCREEN → UART port set to HOST. Keep it on during both reads. This reads the current channel settings from RAM.','Только 0.18.7 · На рации выберите SCREEN → UART port → HOST. Вернитесь на главный экран, отпустите PTT. Оставьте рацию включённой до конца двух чтений текущих настроек из ОЗУ.'],
+  liveStart:['Checking running Aleonic','Проверка включённой Aleonic'],
+  unknownBuild:['Running Aleonic 0.18.7 not recognized.','Запущенная Aleonic 0.18.7 не распознана.'],
+  notHome:['Return to the home screen and release PTT.','Вернитесь на главный экран и отпустите PTT.'],
+  liveFail:['No HOST reply. Leave the radio on, select HOST and check the adapter speed.','Нет ответа HOST. Оставьте рацию включённой, проверьте режим HOST и скорость адаптера.'],
+  noBytes:['No bytes received. Check power, side plugs and adapter speed. On macOS a PL2303 may ignore 921600.','Не получено ни байта. Проверьте питание, боковые штекеры и скорость адаптера. На macOS PL2303 может игнорировать 921600.'],
+  noMarker:['Data arrived without a valid boot marker. Check HOST speed and power cycle after READY.','Данные поступили, но маркер запуска не найден. Проверьте скорость HOST и перезапустите рацию после READY.'],
+  bootSeen:['Boot marker received. Checking radio…','Маркер запуска получен. Проверка рации…'],
+  cancelWait:['Cancel','Отменить'],
+  cancelled:['Read cancelled. Port released.','Чтение отменено. Порт освобождён.'],
+  fromLive:['RAM · two reads match','ОЗУ · два чтения совпали'],
+  rxBytes:['bytes received','байт принято'],
+  seconds:['s left','с осталось'],
   rates:['Serial speed · Auto / manual','Скорость порта · Авто / вручную'],
   cpsRate:['CPS handshake, baud','Начальная скорость CPS, бод'],
   hostRate:['Flash / HOST, baud','Flash / HOST, бод'],
@@ -116,7 +133,8 @@ function render() {
   $('feedback').textContent=notice;
   $('feedback').hidden=!notice||bridge;
   const out=document.querySelector('pre');
-  const msg=notice || state?.log.join('\n') || t(!bridge?'browserLog':state?'ready':'offline');
+  const msg=notice || state?.log.join('\n') || (!bridge&&direct.busy?$('stage').textContent:
+    t(bridge?(state?'ready':'offline'):direct.port?'selected':'browserLog'));
   if(out.textContent!==msg){out.textContent=msg;out.scrollTop=out.scrollHeight;}
 }
 function table(data,fromRadio) {
@@ -240,7 +258,8 @@ $('verifyCal').onchange=async e=>{
   }catch{notice=t('invalid');}
   render();
 };
-for(const id of ['readMemory','readCal']){
+$('running').hidden=bridge;
+for(const id of ['readLive','readMemory','readCal']){
   $(id).hidden=bridge;
   $(id).onclick=()=>serialAction(id);
 }
@@ -294,7 +313,8 @@ function renderSerial(){
   $('access').textContent=t(busy?'busy':linked?'selected':'offlinePort');
   $('version').textContent=d.plan?.version||'—';
   $('base').textContent=d.backup?'4 MiB':'—';
-  $('readMemory').disabled=$('readCal').disabled=$('backup').disabled=$('read').disabled=!canRead;
+  $('hold').disabled=busy;
+  $('readLive').disabled=$('readMemory').disabled=$('readCal').disabled=$('backup').disabled=$('read').disabled=!canRead;
   for(const id of ['cpsRate','hostRate','saveCal','verifyCal','match','file','confirmCps','dump','loadRx','download','saveOriginal','export'])$(id).disabled=busy;
   $('proof').hidden=!d.backup;
   $('cpsCopy').hidden=!d.cps;
@@ -305,9 +325,13 @@ function renderSerial(){
   $('blocked').hidden=!d.failed;
   $('activity').hidden=!busy;
 }
+function stage(text){
+  $('stage').textContent=text;
+  document.querySelector('pre').textContent=text;
+}
 function progress(key,n=0,total=1){
   $('progress').value=n/total;
-  $('stage').textContent=t(key)+(total===1?'':' · '+n+' / '+total);
+  stage(t(key)+(total===1?'':' · '+n+' / '+total));
 }
 function download(data,name){
   const a=document.createElement('a');
@@ -332,7 +356,7 @@ $('connect').onclick=async()=>{
 };
 navigator.serial?.addEventListener('disconnect',e=>{
   if(e.target!==direct.port)return;
-  if(!direct.busy)detach();else direct.lost=true;
+  if(!direct.busy)detach();else{direct.lost=true;if(!$('resume').hidden)$('cancelWait').click();}
   notice=t('unplugged');render();
 });
 $('download').onclick=()=>download(direct.backup,'Aleonic-Flash-'+Date.now()+'.bin');
@@ -374,7 +398,21 @@ async function serialAction(op){
   const d=direct;
   if(!d.port||d.busy)return;
   const link=new Radio.Link(d.port);
-  let cpsRate,hostRate;
+  let cpsRate,hostRate,timer;
+  const cancel=$('cancelWait');
+  function stopWaiting(){
+    clearInterval(timer);cancel.hidden=true;cancel.onclick=null;
+  }
+  function cancellable(){
+    cancel.hidden=false;
+    cancel.onclick=()=>{stopWaiting();link.cancel();};
+  }
+  function waiting(){
+    const until=performance.now()+45000;
+    const tick=()=>stage(t('boot')+' · HOST '+hostRate+' · '+link.received+' '+t('rxBytes')+
+      ' · '+Math.max(0,Math.ceil((until-performance.now())/1000))+' '+t('seconds'));
+    tick();timer=setInterval(tick,500);cancellable();
+  }
   let uncertain=false,changes;
   try{
     if(op==='flash'||op==='rename'){
@@ -390,7 +428,27 @@ async function serialAction(op){
     }
     d.busy=true;notice='';render();progress('selected');
     const partial=op==='readCal'||op==='readMemory';
-    if(op==='backup'||op==='flash'||partial){
+    if(op==='readLive'){
+      d.cps=null;d.cpsConfirmed=false;table([],false);
+      hostRate=Radio.baud($('hostRate').value)??921600;
+      await link.open(hostRate);
+      if($('hold').checked){
+        stage(t('paused'));cancel.hidden=false;$('resume').hidden=false;
+        try{
+          await new Promise((resolve,reject)=>{
+            $('resume').onclick=()=>resolve();
+            cancel.onclick=()=>reject(Error('cancelled'));
+          });
+        }finally{
+          $('resume').hidden=true;$('resume').onclick=null;stopWaiting();
+        }
+      }
+      stage(t('liveStart')+' · HOST '+hostRate);cancellable();
+      const raw=await new Radio.Monitor(link).liveChannels((i,n)=>progress('cpsRead',i,n));
+      Radio.check(!link.cancelled,'cancelled');
+      const data=parse(raw.buffer,true);
+      d.cps=raw;table(data,false);notice=t('fromLive')+' · '+t('saveFirst');
+    }else if(op==='backup'||op==='flash'||partial){
       const m=new Radio.Monitor(link);
       if(op!=='flash'){
         d.plan=d.backup=d.cps=null;d.confirmed=d.cpsConfirmed=false;
@@ -398,7 +456,8 @@ async function serialAction(op){
         render();
       }
       hostRate=op==='flash'?921600:Radio.baud($('hostRate').value)??921600;
-      await m.enter(()=>{progress('boot');$('stage').textContent+=' · HOST '+hostRate;},hostRate);
+      await m.enter(waiting,hostRate,()=>{stopWaiting();progress('bootSeen');});
+      stopWaiting();
       if(op!=='flash'){
         const start=partial?0x3a0:0,count=1024-start;
         const first=await m.readFlash(start,count,(i,n)=>progress('reading',i,n));
@@ -434,7 +493,7 @@ async function serialAction(op){
       const rate=Radio.baud($('cpsRate').value);
       const raw=await Radio.readCps(link,(i,n)=>progress('cpsRead',i,n),Radio.wait,{
         rate,auto:rate===null,
-        probe:value=>{$('stage').textContent=t('probe')+' · '+value;},
+        probe:value=>stage(t('probe')+' · '+value),
         found:value=>{cpsRate=value;progress('cpsRead');}
       });
       d.cps=raw;table(parse(raw.buffer),cpsRate===9600);
@@ -454,10 +513,12 @@ async function serialAction(op){
   }catch(e){
     notice=reportError(e);
     if(op==='read'&&e.message==='timeout')notice=t(cpsRate?'transferTimeout':'noCps');
-    if(hostRate)notice='HOST '+hostRate+' · '+(e.message==='timeout'?t('hostTimeout'):notice);
+    if(hostRate)notice='HOST '+hostRate+' · '+(e.message==='timeout'?t(op==='readLive'?'liveFail':'hostTimeout'):notice)
+      +' · '+link.received+' '+t('rxBytes');
     if(uncertain){d.failed=true;notice+=' '+t('unconfirmed');}
     if(op==='flash')d.confirmed=false;
   }finally{
+    stopWaiting();
     try{await link.close();}catch(e){notice+=' '+reportError(e);}
     if(d.lost){detach();d.lost=false;}
     d.busy=false;render();

@@ -75,6 +75,13 @@ async function run(){
   await assert.rejects(write,/unconfirmed/);
   const flash=new Uint8Array(require('./fixture.cjs')());
   flash.set([17,19,92,255],0);
+  for(const received of [0,10]){
+    const boot=new Radio.Monitor({open:noop,received,chunk(){throw Error('timeout');}});
+    await assert.rejects(boot.enter(noop),received?/noMarker/:/noBytes/);
+  }
+  const unknown=new Radio.Monitor({});
+  unknown.rd=()=>0;
+  await assert.rejects(unknown.liveChannels(noop),/unknownBuild/);
   const m=new Radio.Monitor({});
   const packet=Radio.frame(0,0xff5c1311);
   for(const byte of packet)m.feed([byte]);
