@@ -20,6 +20,10 @@ Include the test procedure, devices with anonymized identifiers, measurements, b
 
 В отчёте `acceptance/vX.Y.Z.md` укажите методику, обезличенные данные раций, замеры, сравнение до и после и результаты. В JSON укажите SHA-256 отчёта и подтвердите пять перечисленных выше условий. Содержание проверяет человек. CI отклоняет контейнеры AL18 и исключает каталог разработки из сборки и архива релиза.
 
+CI extracts Aleonic-source.zip in two fresh directories. Each copy must build with `bash build-release.sh` without Git metadata. The two dist/Aleonic.bin files must match byte for byte and the result must match the hardware report.
+
+CI распаковывает Aleonic-source.zip в два чистых каталога. В каждом из них команда `bash build-release.sh` должна работать без истории Git. Оба файла dist/Aleonic.bin должны совпасть побайтно, а их SHA-256 должен совпасть с отчётом об испытаниях на рациях.
+
 The release job requires a full image builder and a reviewed acceptance/vX.Y.Z.json record checked by tools/accept.py. Both are intentionally absent until the standalone target exists. A text scan supplements manual provenance review. It cannot prove ownership or absence of defects.
 
 <p align="center">

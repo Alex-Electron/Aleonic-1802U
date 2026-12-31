@@ -1,6 +1,6 @@
 """Only temporary simulated records. No release command or network access."""
 from pathlib import Path
-import tempfile, hashlib, subprocess, sys, json, os
+import zipfile, tempfile, hashlib, subprocess, sys, json, os
 
 script=Path(__file__).resolve().parents[1]/'tools/accept.py'
 tag='v0.0.0'
@@ -24,7 +24,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert proc.returncode==bool(error) and error in proc.stderr,proc
 
     check()
-    for key in extra:
+    data['reviewer']='  '
+    check('Incomplete acceptance')
+    data['reviewer']='test'
+    for key in fields+extra:
         del data[key]
         check('Missing acceptance: '+key)
         data[key]=False
@@ -36,3 +39,22 @@ with tempfile.TemporaryDirectory() as tmp:
     report.unlink()
     check('Missing or changed')
 print('PASS release requires independence, reviewed evidence and a non-AL18 image')
+
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    dist=root/'dist'
+    dist.mkdir()
+    def rebuild(body, legacy=False, valid=False):
+        with zipfile.ZipFile(dist/'Aleonic-source.zip','w') as archive:
+            archive.writestr('build-release.sh','set -eu\nmkdir dist\n'+body+' > dist/Aleonic.bin\n')
+            if legacy:
+                archive.writestr('development/legacy.c','')
+        proc=subprocess.run(['bash',str(script.with_name('rebuild.sh'))],cwd=root,capture_output=True,text=True)
+        assert (proc.returncode==0)==valid,proc
+        assert (dist/'Aleonic.bin').exists()==valid
+    rebuild('pwd')
+    rebuild('true')
+    rebuild('echo test',legacy=True)
+    rebuild('echo test',valid=True)
+    assert (dist/'Aleonic.bin').read_bytes()==b'test\n'
+print('PASS clean rebuild rejects empty, inconsistent and legacy-dependent packages')

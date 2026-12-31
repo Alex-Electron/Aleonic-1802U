@@ -18,11 +18,10 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
           bash check.sh
           python3 tools/review.py
-          mv development "$RUNNER_TEMP/aleonic-development"
-          bash build-release.sh
-          test -s dist/Aleonic.bin
+          mkdir dist
+          git archive --format=zip -o dist/Aleonic-source.zip HEAD -- . ':(exclude)development' ':(exclude)tests/development.cjs' ':(exclude)tests/build-development.sh' ':(exclude).github/workflows/development.yml'
+          bash tools/rebuild.sh
           python3 tools/accept.py
-          git archive --format=zip -o dist/Aleonic-source.zip HEAD -- . ':(exclude)development'
           git archive --format=zip -o dist/Aleonic-web.zip HEAD web docs assets README.md README.ru.md LICENSE
           cd dist
           sha256sum Aleonic.bin Aleonic-source.zip Aleonic-web.zip > SHA256SUMS

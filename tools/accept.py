@@ -8,7 +8,7 @@ record=Path('acceptance')/(tag+'.json')
 if not record.is_file():
     raise SystemExit('No approved hardware report')
 r=json.loads(record.read_text())
-if r.get('tag')!=tag or r.get('known_defects')!=[] or not r.get('reviewer'):
+if r.get('tag')!=tag or r.get('known_defects')!=[] or not isinstance(r.get('reviewer'),str) or not r['reviewer'].strip():
     raise SystemExit('Incomplete acceptance')
 for key in ('no_night_build','no_night_install','no_night_runtime','no_night_recovery',
             'no_legacy_payload','ownership','independent_boot','bcpu','factory_preservation','first_install',
