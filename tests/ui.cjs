@@ -1,0 +1,40 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+(async()=>{
+  const browser=await chromium.launch();
+  try {
+    const page=await browser.newPage({locale:'en-US',viewport:{width:1140,height:940}});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.setDefaultTimeout(4000);
+    await page.goto('file://'+path.resolve('web/index.html'));
+    assert(await page.isDisabled('#flash'));
+    await page.click('#cps');
+    const data=Buffer.alloc(101996),h=0x304;
+    data.write('AUCTUSA6');data.write('BF1802',h+24);data.write('230MHz',h+96);
+    data[h+0x734c+2]=3;data.writeUInt32LE(433425000,h+0x734c+4);data.write('LOCAL',h+0x1234c);
+    const file=(name,buffer)=>({name,buffer,mimeType:'application/octet-stream'});
+    await page.setInputFiles('#file',file('CPS.bin',data));
+    await page.waitForSelector('tbody input');
+    assert.equal(await page.inputValue('tbody input'),'LOCAL');
+    assert(await page.isDisabled('#rename'));
+    await page.click('#cal');
+    await page.setInputFiles('#dump',file('Test.bin',require('./fixture.cjs')()));
+    await page.fill('#delta','125');await page.fill('#level','-2');
+    const got=page.waitForEvent('download');await page.click('#saveRx');
+    const record=require('node:fs').readFileSync(await (await got).path());
+    assert.equal(record.length,16);
+    await page.click('#resetRx');assert.equal(await page.inputValue('#delta'),'0');
+    await page.setInputFiles('#loadRx',file('Test.arx',record));
+    await page.waitForFunction(()=>document.querySelector('#delta').value==='125');
+    assert.equal(await page.inputValue('#level'),'-2');
+    await page.click('#lang');
+    if(process.env.SCREENSHOT)await page.screenshot({path:process.env.SCREENSHOT});
+    await page.setViewportSize({width:375,height:850});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=375));
+    await page.fill('#delta','2500');assert(await page.isDisabled('#saveRx'));
+    assert.deepEqual(errors,[]);
+    console.log('PASS desktop/mobile EN/RU CPS import, calibration preview, export, reset, import and bounds');
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

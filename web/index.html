@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleonic · DR-1802U</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 15 4l13 24M15 28 28 4l12 24" fill="none" stroke="currentColor" stroke-width="4"/></svg>Aleonic</strong><span>Baofeng DR-1802U</span><button id="lang">Русский</button></header>
+<main>
+<aside>
+<div class="screen">
+<div class="line"><b>DR-1802U</b><span id="access">Offline</span></div>
+<svg viewBox="0 0 320 105" aria-hidden="true"><defs><pattern id="grid" width="16" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H16" stroke="#285273" fill="none"/></pattern></defs><rect width="320" height="100" fill="url(#grid)"/><path d="M0 90l18-2 7-6 6 7 11 1 4-9 5 5 8-20 5-12 5 15 5 15 7-5 7 9 23 1 7-5 7 4 7-12 8 2 6-16 5-35 3 6 6-20 4 16 6-8 5 37 6 9 5 14 7-6 8 10 16 4 15-6 7 3 7-19 4 6 9-30 6 28 6 12 7-5 8 10 14-4 20 4" fill="none" stroke="#83e4f8" stroke-width="2"/><path stroke="#ffbf64" d="M160 0V102"/></svg>
+<small data-i="package"></small><div id="version">—</div>
+<div class="line"><span data-i="base"></span><b id="base">—</b></div>
+</div>
+<p data-i="privacy"></p>
+</aside>
+<article>
+<nav><button id="fw" aria-pressed="true" data-i="fw"></button><button id="cps" aria-pressed="false" data-i="cps"></button><button id="cal" aria-pressed="false" data-i="cal"></button></nav>
+<section id="firmware">
+<h1 data-i="title"></h1><p data-i="intro"></p>
+<button id="backup" class="primary" data-i="backup"></button>
+<h2 data-i="next"></h2><p data-i="nextText"></p>
+<button id="flash" data-i="flash" disabled></button>
+</section>
+<section id="editor" hidden>
+<h1 data-i="editor"></h1><p data-i="cpsHelp"></p>
+<button class="primary" id="read" data-i="read"></button>
+<label class="file"><span data-i="import"></span><input type="file" id="file" accept=".bin,.accps"></label>
+<div id="rows" hidden><div class="scroll"><table><thead><tr><th>#</th><th data-i="name"></th><th>RX MHz</th><th data-i="mode"></th></tr></thead><tbody></tbody></table></div>
+<button id="export" data-i="export"></button> <button id="rename" disabled data-i="save"></button></div>
+</section>
+<section id="calibration" hidden>
+<h1 data-i="calTitle"></h1>
+<p data-i="calIntro"></p>
+<label class="file"><span data-i="openFlash"></span><input id="dump" type="file" accept=".bin"></label>
+<div id="settings" hidden>
+<h2 data-i="factory"></h2>
+<p id="values"></p>
+<label><span data-i="hz"></span><input id="delta" type="number" step="1" min="-2500" max="2500" value="0" required></label>
+<label><span data-i="db"></span><input id="level" type="number" step="1" min="-20" max="20" value="0" required></label>
+<p id="preview" aria-live="polite"></p>
+<button id="saveRx" class="primary" data-i="saveRx"></button>
+<label class="file"><span data-i="loadRx"></span><input type="file" id="loadRx" accept=".arx"></label>
+<button id="resetRx" data-i="resetRx"></button>
+</div>
+</section>
+<footer><h2 data-i="log"></h2><pre role="status"></pre></footer>
+</article>
+</main>
+<script src="calibration.js"></script>
+<script src="app.js"></script>
+</html>

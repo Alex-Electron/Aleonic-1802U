@@ -1,0 +1,16 @@
+"""Public-tree hygiene. Ownership and machine-code provenance require human review."""
+from pathlib import Path
+import subprocess, re
+files=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+for name in filter(None,files):
+    path=Path(name)
+    if path.is_symlink() or 'private' in path.parts:
+        raise SystemExit('Private path or symlink: '+name)
+    if path.suffix.lower() not in {'.c','.h','.py','.sh','.js','.cjs','.css','.html','.md','.yml','.json','.svg','.s','.ld'} and name not in {'.gitignore','.gitattributes','LICENSE','VERSION','Makefile'}:
+        raise SystemExit('Unreviewed file type: '+name)
+    data=path.read_bytes()
+    if b'\x00' in data or re.search(rb'/(Users|home)/[a-zA-Z0-9_-]+/',data):
+        raise SystemExit('Binary or local path: '+name)
+    if name.startswith('firmware/') and re.search(rb'(?i)night|from_flash|level_offsets|core_flash|taps_flash|squelch_flash',data):
+        raise SystemExit('Review dependency: '+name)
+print('PASS public tree guard')

@@ -1,0 +1,10 @@
+# Aleonic roadmap / План
+
+- [x] Host P25 Phase 1 framing and rejection tests. Синхронизация, проверка NID и отрицательные тесты.
+- [x] Read-only factory RX values, independent adjustment record and local editor. Чтение калибровки, отдельный профиль и локальный редактор.
+- [ ] Independent reset entry, clocks, PSRAM, watchdog, display and USB recovery. Собственный старт, тактирование, память, сторожевой таймер, экран и восстановление.
+- [ ] Own radio processor program, filters and drivers. Replace every embedded reference constant from another unit with a validated hardware setting. Собственное радиоядро, фильтры и драйверы. Убрать все настройки, привязанные к конкретному экземпляру.
+- [ ] Integrate per-unit calibration on multiple boards. Store optional corrections separately. Проверить на нескольких рациях и хранить поправки отдельно.
+- [ ] FM, DMR and clear P25 receive audio with project-owned codecs. Check the first and last audio blocks after a mode switch. Собственный тракт приёма и декодирования, проверка начала и конца речи при смене режима.
+- [ ] Independent CPS, online installer, recovery, upgrade and rollback. Собственные CPS, веб-установщик, восстановление, обновление и откат.
+- [ ] Complete the [release checklist](docs/release.md). Закрыть условия первого выпуска.

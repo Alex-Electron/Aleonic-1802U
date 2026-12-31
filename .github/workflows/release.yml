@@ -1,0 +1,50 @@
+name: Publish approved firmware
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          bash check.sh
+          python3 tools/review.py
+          bash build-release.sh
+          test -s dist/Aleonic.bin
+          python3 tools/accept.py
+          git archive --format=zip -o dist/Aleonic-source.zip HEAD
+          cd dist
+          sha256sum Aleonic.bin Aleonic-source.zip > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: approved
+          path: |
+            dist/Aleonic.bin
+            dist/Aleonic-source.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+  publish:
+    needs: verify
+    environment: release
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: approved
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "Aleonic $GITHUB_REF_NAME" Aleonic.bin Aleonic-source.zip SHA256SUMS
