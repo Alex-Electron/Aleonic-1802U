@@ -15,6 +15,6 @@
 The release job requires a full image builder and a reviewed acceptance/vX.Y.Z.json record checked by tools/accept.py. Both are intentionally absent until the standalone target exists. A text scan supplements manual provenance review. It cannot prove ownership or absence of defects.
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="../assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="../assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>

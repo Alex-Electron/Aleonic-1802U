@@ -10,8 +10,8 @@
   <a href="https://alex-electron.github.io/Aleonic-1802U/"><img src="assets/launch-en.svg" alt="Open web flasher and CPS" width="480"></a>
 </p>
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>
 
 Independent firmware and a local radio workbench for the **Baofeng DR-1802U**. The project is developing the receiver, hardware support, programming tools and recovery path together.
@@ -54,6 +54,6 @@ On a Linux host with `mipsel-linux-gnu-gcc-12` and matching binutils, run `bash 
 Each approved version gets a matching Git tag, GitHub Release, source archive, installable binary, SHA-256 manifest and bilingual release notes. The [release checklist](docs/release.md) defines the evidence needed before tagging. Existing device-specific research builds are excluded. [MIT license](LICENSE) applies to the source tracked here. Keep service data, personal identifiers and radio backups out of public issues.
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>

@@ -31,6 +31,6 @@ The file reader checks pages, duplicate records, tuning signatures and bounds. I
 Модуль проверяет страницы, дубликаты записей, сигнатуры и границы. Он не подтверждает точность аналоговой калибровки. Интерфейс сохраняет профиль на компьютере. Хранение в рации и проверка на реальном сигнале ещё впереди.
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="../assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="../assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>

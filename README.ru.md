@@ -10,8 +10,8 @@
   <a href="https://alex-electron.github.io/Aleonic-1802U/"><img src="assets/launch-ru.svg" alt="Открыть веб-прошивальщик и CPS" width="480"></a>
 </p>
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>
 
 Собственная прошивка и приложение для **Baofeng DR-1802U**. Разрабатываем приёмник, драйверы, средства программирования и восстановления.
@@ -54,6 +54,6 @@ python3 tools/review.py
 Каждая одобренная версия получает тег Git, выпуск на GitHub, архив исходников, готовый бинарник, SHA-256 и описание на двух языках. [Условия выпуска](docs/release.md) определяют, что проверить до создания тега. Лабораторные образы с параметрами конкретной рации в выпуск не входят. Для исходников репозитория действует [лицензия MIT](LICENSE). Не прикладывайте к публичным отчётам резервные копии, сервисные данные и персональные идентификаторы.
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>

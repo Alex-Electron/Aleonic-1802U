@@ -7,6 +7,6 @@ Use original implementations. Record the provenance of generated assets and cons
 Version numbers have three numeric parts. Increase the first for a major release, the second for a substantial change and the third for smaller iterations. Reset lower components to zero. Boot slot counters are independent. See [release checklist](docs/release.md).
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>

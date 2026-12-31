@@ -49,6 +49,6 @@
 Сохраните питание, вкладку и текст журнала. Не повторяйте запись, не очищайте данные браузера и не форматируйте память. После неподтверждённой операции приложение блокирует дальнейшую запись в этом браузере. Обратитесь к разработчику с версией комплекта и этапом сбоя. Используйте только проверенную для этой версии процедуру восстановления. Восстановление независимого образа пока не подтверждено.
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="../assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="../assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>

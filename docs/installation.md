@@ -49,6 +49,6 @@ Click **Install firmware…** and enter the displayed phrase with its version. A
 Keep power connected, preserve the tab and save the activity text. Do not retry, clear browser storage or format flash. An unconfirmed write locks further writes in this browser. Report the package version and failed stage to the maintainer. Only follow a recovery procedure verified for that release. Standalone recovery is still pending.
 
 <p align="center">
-  <a href="https://ko-fi.com/G2F222TXLI"><img src="../assets/kofi.svg" alt="Ko-fi" height="40"></a>
-  <a href="https://www.donationalerts.com/r/alex_electron"><img src="../assets/donationalerts.svg" alt="DonationAlerts" height="40"></a>
+  <a href="https://ko-fi.com/G2F222TXLI"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-fi"></a>
+  <a href="https://www.donationalerts.com/r/alex_electron"><img src="https://img.shields.io/badge/Donate-DonationAlerts-fb5b2d?style=for-the-badge&amp;logo=donationalerts&amp;logoColor=white" alt="DonationAlerts"></a>
 </p>
