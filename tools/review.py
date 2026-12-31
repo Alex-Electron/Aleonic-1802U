@@ -11,7 +11,7 @@ for name in filter(None,files):
         raise SystemExit('Generated unit parameters')
     if path.is_symlink() or 'private' in path.parts:
         raise SystemExit('Private path or symlink: '+name)
-    if name=='web/boot.png' or re.fullmatch(r'docs/screens/(en|ru)-(start|backup|channels|calibration)\.png',name):
+    if name=='web/boot.png' or re.fullmatch(r'docs/screens/((en|ru)-(start|backup|channels|calibration)|radio-(home|spectrum|menu|audio))\.png',name):
         data=path.read_bytes()
         if len(data)>1000000 or not data.startswith(b'\x89PNG\r\n\x1a\n') or not data.endswith(b'IEND\xaeB`\x82'):
             raise SystemExit('Invalid screenshot: '+name)

@@ -18,6 +18,36 @@ Independent firmware and a local radio workbench for the **Baofeng DR-1802U**. T
 
 **No public firmware release yet.** Online writes are disabled. [Build the 0.18.7 development firmware](development/README.md) from source. Anyone can test compilation without hardware. A personal installer requires your own compatible Night 1.2 or Aleonic 0.18.5 B31 dump. Installation from stock firmware is unsupported.
 
+## On the radio
+
+Aleonic 0.18.7 running in the emulator. Signal levels and spectrum activity are simulated. Select a screen to enlarge it.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-home.png"><img src="docs/screens/radio-home.png" width="320" alt="VFO · FM reception"></a><br>
+      <strong>VFO · FM reception</strong><br>
+      Frequency, squelch and signal history
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-spectrum.png"><img src="docs/screens/radio-spectrum.png" width="320" alt="Spectrum and waterfall"></a><br>
+      <strong>Spectrum and waterfall</strong><br>
+      An 800 kHz span centred on 433.425 MHz
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-menu.png"><img src="docs/screens/radio-menu.png" width="320" alt="Main menu"></a><br>
+      <strong>Main menu</strong><br>
+      Number keys open zones, scan and tuning
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-audio.png"><img src="docs/screens/radio-audio.png" width="320" alt="FM receive audio"></a><br>
+      <strong>FM receive audio</strong><br>
+      Level control and the compression curve
+    </td>
+  </tr>
+</table>
 
 ## What you can do today
 

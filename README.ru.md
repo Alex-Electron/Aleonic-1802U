@@ -18,6 +18,36 @@
 
 **Публичного релиза прошивки пока нет.** Онлайн-запись отключена. [Исходники 0.18.7 и инструкция по сборке](development/README.md#сборка-0187) доступны для разработчиков. Проверить компиляцию можно без рации. Для персонального пакета нужен собственный дамп совместимой Night 1.2 или Aleonic 0.18.5 B31. Установка на заводскую прошивку пока не поддерживается.
 
+## Экраны рации
+
+Кадры из эмулятора Aleonic 0.18.7. Уровни сигнала и активность в спектре смоделированы. Нажмите на экран, чтобы увеличить его.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-home.png"><img src="docs/screens/radio-home.png" width="320" alt="VFO · Приём FM"></a><br>
+      <strong>VFO · Приём FM</strong><br>
+      Частота, порог шумоподавителя и история сигнала
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-spectrum.png"><img src="docs/screens/radio-spectrum.png" width="320" alt="Спектр и водопад"></a><br>
+      <strong>Спектр и водопад</strong><br>
+      Полоса 800 кГц с центром на 433,425 МГц
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-menu.png"><img src="docs/screens/radio-menu.png" width="320" alt="Главное меню"></a><br>
+      <strong>Главное меню</strong><br>
+      Выбор зон, сканирования и настройки цифровыми клавишами
+    </td>
+    <td align="center" width="50%">
+      <a href="docs/screens/radio-audio.png"><img src="docs/screens/radio-audio.png" width="320" alt="Звук при приёме FM"></a><br>
+      <strong>Звук при приёме FM</strong><br>
+      Регулировка уровня и график компрессии
+    </td>
+  </tr>
+</table>
 
 ## Что уже работает
 
