@@ -4,6 +4,18 @@
 
 **Stop before writing. There is no approved image or public cable installer yet.** A radio running an unknown firmware must remain unchanged. The procedure below is the installation contract for the first release. Each pending operation must pass on real hardware before the release is posted.
 
+## If your radio is fresh out of the box
+
+**You can check the cable today. Skip intermediate firmware.** Direct installation from factory firmware has not yet been verified. Do not install Night as a preparation step. If you have no backup, skip **Open flash backup**. It opens an existing file and cannot read the radio.
+
+1. Turn off the radio and leave it disconnected. Connect only the DR-1802U USB programming cable to your computer. A power-only cable will not work.
+2. Look for a new port. On Windows, open Device Manager → Ports (COM & LPT). On macOS, run `ls /dev/cu.*` in Terminal. On Linux, run `ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null`. Compare the list before and after connecting. Port numbers vary.
+3. If no port appears, try another USB socket and check the driver for the actual cable chipset. Resolve driver warnings and disconnect duplicate adapters. A new port confirms cable detection only.
+4. If you already use compatible channel programming software (CPS), you can read and save your channels. No settings write is needed. A channel export and a complete flash backup are different files. There is no need to install CPS just for Aleonic at this stage.
+5. **Stop here.** The public project cannot yet make the first full backup over the cable and install Aleonic on a factory radio. A disabled read button is expected in file mode.
+
+After publication, start at [Aleonic Releases](https://github.com/Alex-Electron/Aleonic-1802U/releases). Choose a package explicitly supporting first installation from your starting version. Do not use a source archive, a module binary or a memory image from another radio.
+
 ## Before connecting anything
 
 1. Check the label for **DR-1802U**. Similar names and cases do not establish compatibility. Record the board revision and current firmware version when available.
